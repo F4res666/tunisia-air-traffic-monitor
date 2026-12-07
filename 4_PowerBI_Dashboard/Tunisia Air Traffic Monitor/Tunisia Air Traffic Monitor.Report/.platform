@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Tunisia Air Traffic Monitor"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ce131329-55e0-5176-bb54-ddedb049fb38"
+  }
+}

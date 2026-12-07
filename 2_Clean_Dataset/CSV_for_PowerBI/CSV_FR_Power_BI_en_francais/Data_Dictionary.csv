@@ -1,0 +1,115 @@
+﻿Table;Table description;Column;Description;Unit;How it is measured;Data type;Example;Critical data element;Data quality checks
+P1_Year;One row per year 2015–2024 (calendar table of Part 1);Year;Calendar year of the value;year;"Read from the period printed in the source (e.g. ""Année 2023"" → 2023)";Whole number;2015;Yes;
+P1_Year;One row per year 2015–2024 (calendar table of Part 1);PeriodStart;First day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-01-01";Date;2015-01-01;No;
+P1_Year;One row per year 2015–2024 (calendar table of Part 1);PeriodEnd;Last day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-09-30";Date;2015-12-31;Yes;
+P1_Year;One row per year 2015–2024 (calendar table of Part 1);Period;Readable label of the period;text;"PeriodStart and PeriodEnd written out (""Jan–Sep 2024"", ""Full year 2023"")";Text;Full year 2015;No;
+P1_Year;One row per year 2015–2024 (calendar table of Part 1);Days;Number of days in the period;days;PeriodEnd − PeriodStart + 1 (366 in 2016, 2020 and 2024);Whole number;365;No;
+P1_Year;One row per year 2015–2024 (calendar table of Part 1);Phase;COVID-19 phase of the year;text;Rule: 2015–2019 before, 2020–2021 COVID-19, 2022–2024 recovery;Text;1. Before COVID-19;No;
+P1_Annual;Yearly totals for all Tunisia;Year;Calendar year of the value;year;"Read from the period printed in the source (e.g. ""Année 2023"" → 2023)";Whole number;2015;Yes;TIM-01, UNI-01
+P1_Annual;Yearly totals for all Tunisia;PeriodStart;First day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-01-01";Date;2015-01-01;No;
+P1_Annual;Yearly totals for all Tunisia;PeriodEnd;Last day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-09-30";Date;2015-12-31;Yes;
+P1_Annual;Yearly totals for all Tunisia;Period;Readable label of the period;text;"PeriodStart and PeriodEnd written out (""Jan–Sep 2024"", ""Full year 2023"")";Text;Full year 2015;No;
+P1_Annual;Yearly totals for all Tunisia;Flights;Commercial flights at all Tunisian airports in the year;flights;"INS yearbook 2015–2023; 2024 = OACA total + TAV total. one landing or one take-off of an aircraft at an airport (an aircraft movement; a round trip = 2). Counted by the airport operator (OACA for 7 airports, TAV for Enfidha and Monastir) from the control-tower log";Whole number;74219;Yes;COM-01, CON-03, REA-01, REA-03, VAL-05
+P1_Annual;Yearly totals for all Tunisia;Passengers;Passengers at all Tunisian airports in the year;passengers;"INS (printed in thousands, × 1,000) 2015–2023; 2024 = OACA + TAV totals. A passenger = people who board or leave a plane at an airport (arrivals + departures + transit). Counted by the airport operator from the airlines' passenger reports";Whole number;7400000;Yes;ACC-01, COM-01, CON-03, REA-01, VAL-05
+P1_Annual;Yearly totals for all Tunisia;Days;Number of days in the period;days;PeriodEnd − PeriodStart + 1 (366 in 2016, 2020 and 2024);Whole number;365;Yes;
+P1_Annual;Yearly totals for all Tunisia;Freight_t;Freight loaded and unloaded;tonnes;"INS yearbook; weighed by the airport cargo terminals. Not available for 2024";Decimal number;24706.0;No;COM-02
+P1_Annual;Yearly totals for all Tunisia;Mail_t;Mail loaded and unloaded;tonnes;INS yearbook. Not available for 2024;Decimal number;1659.0;No;COM-02
+P1_Annual;Yearly totals for all Tunisia;Eurostat_Passengers;Passengers to and from Tunisia according to Eurostat;passengers;Eurostat table enps_avia_pa (thousands × 1,000), read through DBnomics. Used only to check INS;Decimal number;7399700.0;No;ACC-01
+P1_Annual;Yearly totals for all Tunisia;Gap_vs_Eurostat;Difference between Eurostat and INS;fraction;Eurostat_Passengers ÷ Passengers − 1 (check ACC-01);Decimal number;-4.1e-05;No;
+P1_Annual;Yearly totals for all Tunisia;Source;Where the yearly totals come from;text;"""INS (data from OACA)"" up to 2023, ""OACA and TAV airport totals"" for 2024";Text;INS (data from OACA);No;
+P1_AirportYear;Passengers and flights per airport, 2023 and 2024;Year;Calendar year of the value;year;"Read from the period printed in the source (e.g. ""Année 2023"" → 2023)";Whole number;2023;Yes;UNI-02
+P1_AirportYear;Passengers and flights per airport, 2023 and 2024;PeriodStart;First day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-01-01";Date;2023-01-01;No;
+P1_AirportYear;Passengers and flights per airport, 2023 and 2024;PeriodEnd;Last day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-09-30";Date;2023-12-31;Yes;
+P1_AirportYear;Passengers and flights per airport, 2023 and 2024;Period;Readable label of the period;text;"PeriodStart and PeriodEnd written out (""Jan–Sep 2024"", ""Full year 2023"")";Text;Full year 2023;No;
+P1_AirportYear;Passengers and flights per airport, 2023 and 2024;AirportCode;Airport (IATA code) or group of airports;code;"From the airport name printed in the source, through the table Ref_AirportNames (""Aéroport international de Tunis Carthage"" → TUN)";Text;DJE;Yes;UNI-02, VAL-01
+P1_AirportYear;Passengers and flights per airport, 2023 and 2024;Indicator;What is counted;text;"From the French word printed (""passagers"" → Passengers, ""mouvements"" → Flights), through Ref_Indicators";Text;Flights;No;UNI-02
+P1_AirportYear;Passengers and flights per airport, 2023 and 2024;Value;Passengers or flights of one airport in the year;passengers / flights;Full-year OACA and TAV press figures (see Indicator);Whole number;14939;Yes;COM-04, CON-04, REA-04
+P1_AirportYear;Passengers and flights per airport, 2023 and 2024;ValueStatus;Published, Corrected, Relabelled, Suspect…;text;Set by the cleaning (Ref_Corrections);Text;Published;No;COM-04, CON-04
+P1_AirportYear;Passengers and flights per airport, 2023 and 2024;SourceID;Code of the web page (see Dim_Source);code;Given when the page was collected;Text;DT23;No;VAL-02
+P1_AirportYear;Passengers and flights per airport, 2023 and 2024;Source_URL;Web page the value was copied from;link;Copied with the figure when it was collected;Text;https://www.destinationtunisie.info/aeroports-tunisie-statistiques-passagers-avions-2023/;No;
+P1_Regions;Flights by region, 2015–2023;Year;Calendar year of the value;year;"Read from the period printed in the source (e.g. ""Année 2023"" → 2023)";Whole number;2015;Yes;
+P1_Regions;Flights by region, 2015–2023;PeriodStart;First day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-01-01";Date;2015-01-01;No;
+P1_Regions;Flights by region, 2015–2023;PeriodEnd;Last day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-09-30";Date;2015-12-31;Yes;
+P1_Regions;Flights by region, 2015–2023;Period;Readable label of the period;text;"PeriodStart and PeriodEnd written out (""Jan–Sep 2024"", ""Full year 2023"")";Text;Full year 2015;No;
+P1_Regions;Flights by region, 2015–2023;Region;Region the flight comes from or goes to;text;"INS table of flights by relation; names translated through Ref_Regions";Text;Africa;No;
+P1_Regions;Flights by region, 2015–2023;Flights;Flights to or from the region;flights;"INS; Europe = all flights − the other regions (not printed separately)";Whole number;9788;Yes;
+P1_Regions;Flights by region, 2015–2023;IsCalculated;TRUE when the value was calculated, not printed;true/false;TRUE for Europe;True/false;False;No;
+P1_AirTravellers;Air travellers crossing the border, 2015–2023;Year;Calendar year of the value;year;"Read from the period printed in the source (e.g. ""Année 2023"" → 2023)";Whole number;2015;Yes;
+P1_AirTravellers;Air travellers crossing the border, 2015–2023;PeriodStart;First day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-01-01";Date;2015-01-01;No;
+P1_AirTravellers;Air travellers crossing the border, 2015–2023;PeriodEnd;Last day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-09-30";Date;2015-12-31;Yes;
+P1_AirTravellers;Air travellers crossing the border, 2015–2023;Period;Readable label of the period;text;"PeriodStart and PeriodEnd written out (""Jan–Sep 2024"", ""Full year 2023"")";Text;Full year 2015;No;
+P1_AirTravellers;Air travellers crossing the border, 2015–2023;Direction;Entry into or exit from Tunisia;text;INS border table;Text;Entry;No;
+P1_AirTravellers;Air travellers crossing the border, 2015–2023;Traveller;Non-residents (foreigners) or Tunisian residents;text;INS border table;Text;Non-residents;No;CON-01
+P1_AirTravellers;Air travellers crossing the border, 2015–2023;Group;Readable name of Direction + Traveller;text;Built from the two columns;Text;Foreign visitors arriving;No;
+P1_AirTravellers;Air travellers crossing the border, 2015–2023;Travellers;People crossing the border by air;travellers;Counted by the border police (Ministry of the Interior), published by INS in thousands × 1,000;Whole number;1700000;Yes;CON-01
+P1_AirTravellers;Air travellers crossing the border, 2015–2023;AllModesTravellers;The same people by air + land + sea;travellers;INS total of the three modes (check CON-01);Whole number;4203000;No;CON-01
+P1_AirTravellers;Air travellers crossing the border, 2015–2023;Source_URL;Web page the value was copied from;link;Copied with the figure when it was collected;Text;https://www.ins.tn/en/statistiques/131;No;
+P2_Period;The 9 blocks of Part 2 (calendar table);PeriodID;"Block code (""2024 Q2+Q3"")";code;Year + Quarter;Text;2022 Q1;No;
+P2_Period;The 9 blocks of Part 2 (calendar table);Year;Calendar year of the value;year;"Read from the period printed in the source (e.g. ""Année 2023"" → 2023)";Whole number;2022;Yes;
+P2_Period;The 9 blocks of Part 2 (calendar table);BlockNo;1 = Q1, 2 = Q2+Q3, 3 = Q4;number;Fixed;Whole number;1;No;
+P2_Period;The 9 blocks of Part 2 (calendar table);Quarter;Block of the year;text;Q1 = Jan–Mar, Q2+Q3 = Apr–Sep (kept together: no end-of-June totals for 2022–2023), Q4 = Oct–Dec;Text;Q1;No;
+P2_Period;The 9 blocks of Part 2 (calendar table);Months;Months in the block;text;Fixed;Text;Jan–Mar;No;
+P2_Period;The 9 blocks of Part 2 (calendar table);PeriodStart;First day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-01-01";Date;2022-01-01;No;VAL-04
+P2_Period;The 9 blocks of Part 2 (calendar table);PeriodEnd;Last day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-09-30";Date;2022-03-31;Yes;VAL-04
+P2_Period;The 9 blocks of Part 2 (calendar table);Period;Readable label of the period;text;"PeriodStart and PeriodEnd written out (""Jan–Sep 2024"", ""Full year 2023"")";Text;Q1 2022 (Jan–Mar);No;VAL-04
+P2_Period;The 9 blocks of Part 2 (calendar table);PeriodOrder;Sort key (year × 10 + block);number;Year × 10 + BlockNo;Whole number;20221;No;
+P2_Period;The 9 blocks of Part 2 (calendar table);Days;Number of days in the period;days;PeriodEnd − PeriodStart + 1 (90 or 91, 183, 92);Whole number;90;Yes;
+P2_Quarters;Passengers and flights per block, OACA airports;PeriodID;"Block code (""2024 Q2+Q3"")";code;Year + Quarter;Text;2022 Q1;No;UNI-03
+P2_Quarters;Passengers and flights per block, OACA airports;Year;Calendar year of the value;year;"Read from the period printed in the source (e.g. ""Année 2023"" → 2023)";Whole number;2022;Yes;
+P2_Quarters;Passengers and flights per block, OACA airports;Quarter;Block of the year;text;Q1 = Jan–Mar, Q2+Q3 = Apr–Sep (kept together: no end-of-June totals for 2022–2023), Q4 = Oct–Dec;Text;Q1;No;
+P2_Quarters;Passengers and flights per block, OACA airports;Months;Months in the block;text;Fixed;Text;Jan–Mar;No;
+P2_Quarters;Passengers and flights per block, OACA airports;PeriodStart;First day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-01-01";Date;2022-01-01;No;
+P2_Quarters;Passengers and flights per block, OACA airports;PeriodEnd;Last day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-09-30";Date;2022-03-31;Yes;
+P2_Quarters;Passengers and flights per block, OACA airports;Days;Number of days in the period;days;PeriodEnd − PeriodStart + 1 (366 in 2016, 2020 and 2024);Whole number;90;No;
+P2_Quarters;Passengers and flights per block, OACA airports;AirportCode;Airport (IATA code) or group of airports;code;"From the airport name printed in the source, through the table Ref_AirportNames (""Aéroport international de Tunis Carthage"" → TUN)";Text;OACA;Yes;UNI-03, VAL-01
+P2_Quarters;Passengers and flights per block, OACA airports;Indicator;What is counted;text;"From the French word printed (""passagers"" → Passengers, ""mouvements"" → Flights), through Ref_Indicators";Text;Flights;No;UNI-03
+P2_Quarters;Passengers and flights per block, OACA airports;Value;Passengers or flights in the block;passengers / flights;EndTotal − StartTotal: OACA prints only totals since 1 January, so a block = the difference of two running totals;Whole number;11982;Yes;COM-03, CON-05, REA-02, VAL-05
+P2_Quarters;Passengers and flights per block, OACA airports;StartTotal;Running total at the start of the block;passengers / flights;P2_RunningTotals value at the previous block's end (empty for Q1);Decimal number;11982.0;No;
+P2_Quarters;Passengers and flights per block, OACA airports;EndTotal;Running total at the end of the block;passengers / flights;P2_RunningTotals value at PeriodEnd;Whole number;11982;No;
+P2_Quarters;Passengers and flights per block, OACA airports;Method;How the block value was calculated;text;Written by the cleaning;Text;Jan–Mar total;No;
+P2_Quarters;Passengers and flights per block, OACA airports;IsRebuilt;TRUE if a running total used was rebuilt;true/false;TRUE when StartTotal or EndTotal is rebuilt;True/false;False;No;
+P2_Quarters;Passengers and flights per block, OACA airports;Sources;Codes of the pages behind the two totals;codes;SourceID of EndTotal and StartTotal;Text;AM22;No;
+P2_Quarters;Passengers and flights per block, OACA airports;Source_URL;Web page the value was copied from;link;Copied with the figure when it was collected;Text;https://africanmanager.com/transport-aerien-augmentation-de-1829-du-trafic-aerien-des-passagers-dans-les-aeroports-tunisiens/;No;
+P2_Quarters;Passengers and flights per block, OACA airports;StartSource_URL;Page of the start total;link;Copied with the figure;Text;https://africanmanager.com/transport-aerien-augmentation-de-1829-du-trafic-aerien-des-passagers-dans-les-aeroports-tunisiens/;No;
+P2_RunningTotals;Totals since 1 January (OACA);Year;Calendar year of the value;year;"Read from the period printed in the source (e.g. ""Année 2023"" → 2023)";Whole number;2022;Yes;
+P2_RunningTotals;Totals since 1 January (OACA);PeriodStart;First day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-01-01";Date;2022-01-01;No;
+P2_RunningTotals;Totals since 1 January (OACA);PeriodEnd;Last day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-09-30";Date;2022-03-31;Yes;UNI-04
+P2_RunningTotals;Totals since 1 January (OACA);Period;Readable label of the period;text;"PeriodStart and PeriodEnd written out (""Jan–Sep 2024"", ""Full year 2023"")";Text;Jan–Mar 2022;No;UNI-04
+P2_RunningTotals;Totals since 1 January (OACA);AirportCode;Airport (IATA code) or group of airports;code;"From the airport name printed in the source, through the table Ref_AirportNames (""Aéroport international de Tunis Carthage"" → TUN)";Text;OACA;Yes;UNI-04, VAL-01
+P2_RunningTotals;Totals since 1 January (OACA);Indicator;What is counted;text;"From the French word printed (""passagers"" → Passengers, ""mouvements"" → Flights), through Ref_Indicators";Text;Flights;No;UNI-04
+P2_RunningTotals;Totals since 1 January (OACA);Value;Total since 1 January up to PeriodEnd;passengers / flights;Published by OACA, or rebuilt = next year's value ÷ (1 + % change printed next year);Whole number;11982;Yes;ACC-02
+P2_RunningTotals;Totals since 1 January (OACA);ValueType;Published or rebuilt;text;Set by the cleaning;Text;Published;No;ACC-02
+P2_RunningTotals;Totals since 1 January (OACA);IsRebuilt;TRUE if rebuilt;true/false;Set by the cleaning (check ACC-02);True/false;False;No;
+P2_RunningTotals;Totals since 1 January (OACA);PublishedChange;% change vs the same period a year before, as printed;fraction;"Read from the release (""+9,2 %"" → 0.092)";Decimal number;1.0027;No;
+P2_RunningTotals;Totals since 1 January (OACA);SourceID;Code of the web page (see Dim_Source);code;Given when the page was collected;Text;AM22;No;VAL-02
+P2_RunningTotals;Totals since 1 January (OACA);Source_URL;Web page the value was copied from;link;Copied with the figure when it was collected;Text;https://africanmanager.com/transport-aerien-augmentation-de-1829-du-trafic-aerien-des-passagers-dans-les-aeroports-tunisiens/;No;
+PressFigures_Clean;All clean press figures (base of both parts);RawIndex;Row of the figure in the raw sheet OACA_communiques;number;Index added in Power Query (traceability);Whole number;1;No;
+PressFigures_Clean;All clean press figures (base of both parts);Year;Calendar year of the value;year;"Read from the period printed in the source (e.g. ""Année 2023"" → 2023)";Whole number;2022;Yes;TIM-01
+PressFigures_Clean;All clean press figures (base of both parts);PeriodStart;First day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-01-01";Date;2022-01-01;No;UNI-05, VAL-04
+PressFigures_Clean;All clean press figures (base of both parts);PeriodEnd;Last day covered by the value;date;"Built from the printed period: ""9 premiers mois 2024"" → 2024-09-30";Date;2022-03-31;Yes;UNI-05, VAL-04
+PressFigures_Clean;All clean press figures (base of both parts);Period;Readable label of the period;text;"PeriodStart and PeriodEnd written out (""Jan–Sep 2024"", ""Full year 2023"")";Text;Jan–Mar 2022;No;UNI-05, VAL-04
+PressFigures_Clean;All clean press figures (base of both parts);PeriodType;Full year, Year-to-date or Month;text;From the printed period;Text;Year-to-date;No;
+PressFigures_Clean;All clean press figures (base of both parts);AirportCode;Airport (IATA code) or group of airports;code;"From the airport name printed in the source, through the table Ref_AirportNames (""Aéroport international de Tunis Carthage"" → TUN)";Text;OACA;Yes;UNI-05, VAL-01
+PressFigures_Clean;All clean press figures (base of both parts);Indicator;What is counted;text;"From the French word printed (""passagers"" → Passengers, ""mouvements"" → Flights), through Ref_Indicators";Text;Passengers;No;UNI-05, VAL-06
+PressFigures_Clean;All clean press figures (base of both parts);Value;The figure;passengers / flights;"The number printed, converted from text (""7 249 701"", ""8.436.553"", ""1,3 million"") by fxInt";Whole number;1220619;Yes;CON-02, VAL-05
+PressFigures_Clean;All clean press figures (base of both parts);PublishedYoY;% change vs the year before, as printed;fraction;Converted from text by fxPct;Decimal number;1.829;No;
+PressFigures_Clean;All clean press figures (base of both parts);PublishedVs2019;% change vs 2019, as printed;fraction;Converted from text by fxPct;Decimal number;0.02;No;
+PressFigures_Clean;All clean press figures (base of both parts);ValueStatus;Published, Published (rounded), Corrected, Relabelled, Suspect;text;Set by the cleaning (Ref_Corrections);Text;Published;No;CON-02
+PressFigures_Clean;All clean press figures (base of both parts);StudyPart;Which part of the study uses the figure;text;Rule on PeriodType, PeriodEnd and AirportCode;Text;Part 2 (quarters);No;
+PressFigures_Clean;All clean press figures (base of both parts);SourceID;Code of the web page (see Dim_Source);code;Given when the page was collected;Text;AM22;No;VAL-02
+PressFigures_Clean;All clean press figures (base of both parts);Source_URL;Web page the value was copied from;link;Copied with the figure when it was collected;Text;https://africanmanager.com/transport-aerien-augmentation-de-1829-du-trafic-aerien-des-passagers-dans-les-aeroports-tunisiens/;Yes;COM-05
+PressFigures_Clean;All clean press figures (base of both parts);Note;Remark from the cleaning;text;Written by the cleaning;Text;293,351 is larger than the full-year 2024 total (61,617): likely a typo.;No;
+Dim_Airport;The airports and groups of airports;AirportCode;Airport (IATA code) or group of airports;code;"From the airport name printed in the source, through the table Ref_AirportNames (""Aéroport international de Tunis Carthage"" → TUN)";Text;TUN;No;UNI-06
+Dim_Airport;The airports and groups of airports;ICAOCode;ICAO code of the airport;code;Reference table Ref_Airports;Text;DTTA;No;
+Dim_Airport;The airports and groups of airports;AirportName;Name of the airport or group;text;Ref_Airports;Text;Tunis-Carthage;No;
+Dim_Airport;The airports and groups of airports;City;City;text;Ref_Airports;Text;Tunis;No;
+Dim_Airport;The airports and groups of airports;Governorate;Governorate (region);text;Ref_Airports;Text;Tunis;No;
+Dim_Airport;The airports and groups of airports;Operator;OACA (state) or TAV Tunisie (private concession);text;Ref_Airports;Text;OACA;No;
+Dim_Airport;The airports and groups of airports;Level;Airport, Group or Airspace;text;Ref_Airports;Text;Airport;No;
+Dim_Airport;The airports and groups of airports;AnnualCapacity_pax;Passengers the terminal can handle in a year;passengers a year;Announced by TAV Tunisie (Enfidha 7 million, Monastir 4.5 million);Decimal number;7000000.0;Yes;
+Dim_Airport;The airports and groups of airports;Latitude;Latitude;degrees;Ref_Airports;Decimal number;36.851;No;
+Dim_Airport;The airports and groups of airports;Longitude;Longitude;degrees;Ref_Airports;Decimal number;10.227;No;
+Dim_Source;The 35 web pages;SourceID;Code of the web page (see Dim_Source);code;Given when the page was collected;Text;AM22;No;UNI-07
+Dim_Source;The 35 web pages;Site;Name of the website;text;Ref_Sources;Text;African Manager;No;
+Dim_Source;The 35 web pages;Source_URL;Web page the value was copied from;link;Copied with the figure when it was collected;Text;https://africanmanager.com/transport-aerien-augmentation-de-1829-du-trafic-aerien-des-passagers-dans-les-aeroports-tunisiens/;No;VAL-03
+Dim_Source;The 35 web pages;Priority;Trust order: 1 = most trusted;number;"Ref_Sources; used to keep one figure when several sites print it";Whole number;1;No;

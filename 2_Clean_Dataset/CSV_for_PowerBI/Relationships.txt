@@ -1,0 +1,15 @@
+﻿RELATIONSHIPS (Model view: drag the first column onto the second; many-to-one, single direction)
+
+  P1_Annual[Year]  ->  P1_Year[Year]
+  P1_AirportYear[Year]  ->  P1_Year[Year]
+  P1_Regions[Year]  ->  P1_Year[Year]
+  P1_AirTravellers[Year]  ->  P1_Year[Year]
+  P2_Quarters[PeriodID]  ->  P2_Period[PeriodID]
+  P1_AirportYear[AirportCode]  ->  Dim_Airport[AirportCode]
+  P2_Quarters[AirportCode]  ->  Dim_Airport[AirportCode]
+  P2_RunningTotals[AirportCode]  ->  Dim_Airport[AirportCode]
+  PressFigures_Clean[AirportCode]  ->  Dim_Airport[AirportCode]
+  P1_AirportYear[SourceID]  ->  Dim_Source[SourceID]
+  P2_RunningTotals[SourceID]  ->  Dim_Source[SourceID]
+  PressFigures_Clean[SourceID]  ->  Dim_Source[SourceID]
+  DQ_Checks[CheckID]  ->  DQ_CheckDefinitions[CheckID]

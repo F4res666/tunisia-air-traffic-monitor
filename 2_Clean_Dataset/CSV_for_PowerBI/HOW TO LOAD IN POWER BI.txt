@@ -1,0 +1,53 @@
+﻿Tunisia Air Traffic Monitor - clean data as CSV for Power BI
+===========================================================
+
+21 tables, one CSV file each, UTF-8. The file names are the table names used by the
+Power BI project and by the DAX measures, so keep them.
+
+  Dim_Airport, Dim_Source                          shared dimensions (airports, web pages)
+  P1_Year, P1_Annual, P1_AirportYear,              Part 1 - annual, all Tunisia, 2015-2024
+  P1_Regions, P1_AirTravellers
+  P2_Period, P2_Quarters, P2_RunningTotals         Part 2 - quarters 2022-2024, OACA airports
+  PressFigures_Clean                               the 161 clean press figures
+  DQ_Checks, DQ_CheckDefinitions, DQ_Issues,       data quality: 116 checks (sensor + rule), the 30 check
+  DQ_LoadLog, DQ_Requirements, DQ_Corrections,     definitions and thresholds (DO.3), issue log, load log,
+  DQ_CleaningSteps, DQ_Conflicts                   business requirements (DO.4), corrections, steps, conflicts
+  Data_Dictionary                                  every column: description, unit, how it is measured (DO.2)
+  KPI_Scorecard                                    the 28 indicators with type, intervals, value, status, analysis
+
+Two copies of the same data - pick the one that matches the language of Power BI:
+  CSV_FR_Power_BI_en_francais    separator ;   decimal comma   (Power BI / Windows in French)
+  CSV_EN_Power_BI_in_English     separator ,   decimal point   (Power BI / Windows in English)
+Percentages are fractions: 0,129 (FR) = 0.129 (EN) = 12.9%. Dates are YYYY-MM-DD.
+
+
+CHARGER DANS POWER BI (en français)
+-----------------------------------
+1. Accueil > Obtenir les données > Texte/CSV > choisissez un fichier du dossier CSV_FR > Charger.
+   Dans l'aperçu : Origine du fichier = 65001 : Unicode (UTF-8), Délimiteur = Point-virgule.
+   Recommencez pour les 21 fichiers (le nom de la table = le nom du fichier).
+2. Vue Modèle : créez les 13 relations de Relationships.txt (glissez la 1re colonne sur la 2de,
+   plusieurs-à-un, direction simple). Supprimez toute relation créée automatiquement qui n'est pas dans la liste.
+3. Outils de colonne :
+   - P2_Period[Quarter] : Trier par colonne > BlockNo
+   - KPI_Scorecard[Indicator] et [ID] : Trier par colonne > Order ; KPI_Scorecard[Family] : Trier par colonne > FamilyOrder
+   - DQ_Checks[Status] : Trier par colonne > StatusOrder
+   - Dim_Source[Source_URL] : Catégorie de données > URL web
+   - PeriodStart, PeriodEnd : type Date ; IsRebuilt, IsCalculated : type Vrai/Faux
+4. Mesures : Modélisation > Nouvelle mesure, collez les mesures de DAX_Measures.txt dans l'ordre du fichier
+   (chacune dans sa table, avec son format et son dossier).
+
+Note : le projet Power BI (Tunisia Air Traffic Monitor.pbip) contient déjà tout cela - les tables, les relations,
+les 112 mesures et les 10 pages du tableau de bord. Ces CSV servent à rendre le jeu de données propre, ou à
+reconstruire le modèle dans un nouveau fichier.
+
+
+LOAD INTO POWER BI (English)
+----------------------------
+1. Home > Get data > Text/CSV > pick a file from CSV_EN > Load.
+   In the preview: File origin = 65001: Unicode (UTF-8), Delimiter = Comma. Repeat for the 21 files.
+2. Model view: create the 13 relationships in Relationships.txt (many-to-one, single direction);
+   delete any auto-detected relationship that is not in the list.
+3. Column tools: P2_Period[Quarter] sort by BlockNo; KPI_Scorecard[Indicator] sort by Order;
+   KPI_Scorecard[Family] sort by FamilyOrder; DQ_Checks[Status] sort by StatusOrder; Dim_Source[Source_URL] data category Web URL.
+4. Modeling > New measure: paste the measures of DAX_Measures.txt in the order of the file.

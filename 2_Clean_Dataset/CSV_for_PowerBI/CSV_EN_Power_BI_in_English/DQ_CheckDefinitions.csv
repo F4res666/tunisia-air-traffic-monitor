@@ -1,0 +1,31 @@
+﻿CheckID,Dimension,Focus,Part,Table,Column,Data group,Check,Sensor,Warning when,Error when,Fatal when
+ACC-01,Accuracy,Business,Part 1,P1_Annual,Passengers,INS,INS passengers agree with Eurostat (independent source),% difference: Eurostat ÷ INS − 1,outside ±2%,outside ±10%,outside ±25%
+ACC-02,Accuracy,Business,Part 2,P2_RunningTotals,Value,OACA,Rebuilt running total agrees with the value published that year,% difference: rebuilt ÷ published − 1,outside ±0.5%,outside ±1%,outside ±5%
+CON-01,Consistency,Business,Part 1,P1_AirTravellers,AllModesTravellers,INS,Air + land + sea add up to the INS total (Tunisian entries),% difference: sum ÷ total − 1,outside ±0.5%,outside ±1%,outside ±5%
+CON-02,Consistency,Business,Part 2,PressFigures_Clean,Value,OACA,The airports listed in a release add up to its OACA total,% difference: sum of airports ÷ OACA total − 1,outside ±0.5%,outside ±1%,outside ±5%
+CON-03,Consistency,Business,Part 1,P1_Annual,"Flights, Passengers",Several sources,"INS (to 2023) and OACA + TAV (2024) agree on 2023, so the two series can be joined",% difference: OACA + TAV ÷ INS − 1,outside ±1%,outside ±2%,outside ±10%
+CON-04,Consistency,Business,Part 1,P1_AirportYear,Value,OACA + TAV,The airports add up to the national total of the year,% difference: sum of airports ÷ national total − 1,outside ±0.5%,outside ±2%,outside ±10%
+CON-05,Consistency,Data engineering,Part 2,P2_Quarters,Value,OACA,Q1 + Q2+Q3 + Q4 add up to the January–December total,% difference: sum of blocks ÷ Jan–Dec total − 1,outside ±0.1%,outside ±0.5%,outside ±5%
+COM-01,Completeness,Business,Part 1,P1_Annual,"Flights, Passengers",Several sources,Flights and passengers present for every year 2015–2024,% missing values,above 0%,above 10%,above 25%
+COM-02,Completeness,Business,Part 1,P1_Annual,"Freight_t, Mail_t",INS,Freight and mail present for every year 2015–2024,% missing values,above 0%,above 25%,above 50%
+COM-03,Completeness,Business,Part 2,P2_Quarters,Value,OACA,Every block (9 = 3 per year) present for each series,% missing blocks,above 0%,above 25%,above 50%
+COM-04,Completeness,Business,Part 1,P1_AirportYear,Value,OACA + TAV,Every airport (9) present for passengers and flights,% missing values,above 0%,above 25%,above 50%
+COM-05,Completeness,Business,Both,PressFigures_Clean,Source_URL,OACA + TAV,Every clean figure has the web page it comes from,% missing values,above 0%,above 2%,above 10%
+UNI-01,Uniqueness,Data engineering,Part 1,P1_Annual,Year,Several sources,One row per year,duplicate rows,–,more than 0,–
+UNI-02,Uniqueness,Data engineering,Part 1,P1_AirportYear,"Year, AirportCode, Indicator",OACA + TAV,"One row per year, airport and indicator",duplicate rows,–,more than 0,–
+UNI-03,Uniqueness,Data engineering,Part 2,P2_Quarters,"PeriodID, AirportCode, Indicator",OACA,"One row per block, airport and indicator",duplicate rows,–,more than 0,–
+UNI-04,Uniqueness,Data engineering,Part 2,P2_RunningTotals,"PeriodEnd, AirportCode, Indicator",OACA,"One running total per end date, airport and indicator",duplicate rows,–,more than 0,–
+UNI-05,Uniqueness,Data engineering,Both,PressFigures_Clean,"PeriodStart, PeriodEnd, AirportCode, Indicator",OACA + TAV,"One figure per period, airport and indicator (duplicates from several sites removed)",duplicate rows,–,more than 0,–
+UNI-06,Uniqueness,Data engineering,Both,Dim_Airport,AirportCode,Several sources,Airport codes are unique,duplicate rows,–,more than 0,–
+UNI-07,Uniqueness,Data engineering,Both,Dim_Source,SourceID,Several sources,Source codes are unique,duplicate rows,–,more than 0,–
+VAL-01,Validity,Data engineering,Both,(fact tables),AirportCode,Several sources,Every airport code exists in Dim_Airport,rows with an unknown code,–,more than 0,–
+VAL-02,Validity,Data engineering,Both,(fact tables),SourceID,Several sources,Every source code exists in Dim_Source,rows with an unknown code,–,more than 0,–
+VAL-03,Validity,Data engineering,Both,Dim_Source,Source_URL,Several sources,Every web address is a full https:// link,rows with an invalid link,–,more than 0,–
+VAL-04,Validity,Data engineering,Both,(fact tables),"PeriodStart, PeriodEnd",Several sources,The period starts before it ends,rows with PeriodStart after PeriodEnd,–,more than 0,–
+VAL-05,Validity,Data engineering,Both,(fact tables),"Value, Flights, Passengers",Several sources,Counts are not negative,rows with a negative count,–,more than 0,–
+VAL-06,Validity,Data engineering,Both,PressFigures_Clean,Indicator,OACA + TAV,Every indicator name is in the list of 6 allowed names,rows with an unknown indicator,–,more than 0,–
+REA-01,Reasonableness,Business,Part 1,P1_Annual,"Passengers, Flights",Several sources,"Passengers per flight are plausible, each year",passengers ÷ flights,outside 80 … 180,outside 50 … 250,outside 20 … 400
+REA-02,Reasonableness,Business,Part 2,P2_Quarters,Value,OACA,"Passengers per flight are plausible, each block (OACA airports)",passengers ÷ flights,outside 80 … 180,outside 50 … 250,outside 20 … 400
+REA-03,Reasonableness,Business,Part 1,P1_Annual,Flights,Several sources,The change in flights from one year to the next is plausible,% change vs previous year,outside −30% … +50%,outside −80% … +150%,outside −95% … +300%
+REA-04,Reasonableness,Business,Part 1,P1_AirportYear,"Value, AnnualCapacity_pax",TAV,An airport does not carry more passengers than its capacity,passengers ÷ yearly capacity,above 90%,above 100%,above 150%
+TIM-01,Timeliness,Business,Both,(each source),Year,(each source),The source covers the study up to 2024,years missing after the latest year the source covers,more than 0,more than 1,more than 2

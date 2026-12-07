@@ -1,0 +1,17 @@
+﻿Pipeline ID;Step;Table;Source;Rows;Expected rows;Status;Severity;Run at
+PQ-REFRESH;Read raw sheet;Raw_Press_Releases;Tunisia_Air_Traffic_RAW_Data.xlsx › OACA_communiques;266;266;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Read raw sheet;Raw_INS_National;Tunisia_Air_Traffic_RAW_Data.xlsx › INS_trafic_national;4;4;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Read raw sheet;Raw_INS_Regions;Tunisia_Air_Traffic_RAW_Data.xlsx › INS_trafic_par_relation;6;6;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Read raw sheet;Raw_INS_Borders;Tunisia_Air_Traffic_RAW_Data.xlsx › INS_frontieres;10;10;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Read raw sheet;Raw_Eurostat;Tunisia_Air_Traffic_RAW_Data.xlsx › Eurostat_passagers;19;19;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;P1_Year;Power Query (cleaning queries);10;10;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;P1_Annual;Power Query (cleaning queries);10;10;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;P1_AirportYear;Power Query (cleaning queries);30;30;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;P1_Regions;Power Query (cleaning queries);54;54;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;P1_AirTravellers;Power Query (cleaning queries);27;27;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;P2_Period;Power Query (cleaning queries);9;9;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;P2_Quarters;Power Query (cleaning queries);34;34;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;P2_RunningTotals;Power Query (cleaning queries);35;35;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;PressFigures_Clean;Power Query (cleaning queries);161;161;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;Dim_Airport;Power Query (cleaning queries);13;13;Success;Info;2026-11-30 12:00
+PQ-REFRESH;Load table;Dim_Source;Power Query (cleaning queries);35;35;Success;Info;2026-11-30 12:00

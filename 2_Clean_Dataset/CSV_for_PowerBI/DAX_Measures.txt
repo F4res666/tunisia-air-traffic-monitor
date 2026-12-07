@@ -1,0 +1,555 @@
+﻿DAX MEASURES (Modeling > New measure, paste one block at a time, in this order).
+Home table = the table the measure belongs to. Folder = Display folder (Properties pane).
+
+-- Home table: P1_Annual   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Flights =
+SUM ( 'P1_Annual'[Flights] )
+
+-- Home table: P1_Annual   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Passengers =
+SUM ( 'P1_Annual'[Passengers] )
+
+-- Home table: P1_Annual   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Flights 2024 =
+CALCULATE ( [# Flights], REMOVEFILTERS ( 'P1_Year' ), 'P1_Annual'[Year] = 2024 )
+
+-- Home table: P1_Annual   |   Folder: 2. Result indicators (RI)   |   Format: +0.0%;-0.0%;0.0%
+% Flights change vs previous year =
+VAR ThisYear = SELECTEDVALUE ( 'P1_Year'[Year], SELECTEDVALUE ( 'P1_Annual'[Year] ) )
+VAR FlightsPreviousYear = CALCULATE ( [# Flights], REMOVEFILTERS ( 'P1_Year' ), REMOVEFILTERS ( 'P1_Annual' ), 'P1_Annual'[Year] = ThisYear - 1 )
+RETURN
+    IF ( NOT ISBLANK ( ThisYear ) && NOT ISBLANK ( FlightsPreviousYear ), DIVIDE ( [# Flights], FlightsPreviousYear ) - 1 )
+
+-- Home table: P1_Regions   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Region flights =
+SUM ( 'P1_Regions'[Flights] )
+
+-- Home table: P1_Regions   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Region flights 2019 =
+CALCULATE ( [# Region flights], REMOVEFILTERS ( 'P1_Year' ), 'P1_Regions'[Year] = 2019 )
+
+-- Home table: P1_Regions   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Region flights 2023 =
+CALCULATE ( [# Region flights], REMOVEFILTERS ( 'P1_Year' ), 'P1_Regions'[Year] = 2023 )
+
+-- Home table: P1_Regions   |   Folder: 2. Result indicators (RI)   |   Format: 0.0%
+% Region share =
+DIVIDE ( [# Region flights], CALCULATE ( [# Region flights], REMOVEFILTERS ( 'P1_Regions'[Region], 'P1_Regions'[IsCalculated] ) ) )
+
+-- Home table: P1_Regions   |   Folder: 2. Result indicators (RI)   |   Format: 0.0%
+% Flights linked to Europe 2023 =
+CALCULATE ( [% Region share], REMOVEFILTERS ( 'P1_Year' ), 'P1_Regions'[Year] = 2023, 'P1_Regions'[Region] = "Europe" )
+
+-- Home table: P1_AirTravellers   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Air travellers =
+SUM ( 'P1_AirTravellers'[Travellers] )
+
+-- Home table: P1_AirTravellers   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Foreign visitors arriving by plane 2023 =
+CALCULATE ( SUM ( 'P1_AirTravellers'[Travellers] ), REMOVEFILTERS ( 'P1_Year' ), 'P1_AirTravellers'[Year] = 2023,
+    'P1_AirTravellers'[Direction] = "Entry", 'P1_AirTravellers'[Traveller] = "Non-residents" )
+
+-- Home table: P1_AirTravellers   |   Folder: 2. Result indicators (RI)   |   Format: 0.0%
+% Foreign visitors arriving by plane 2023 =
+DIVIDE (
+    CALCULATE ( SUM ( 'P1_AirTravellers'[Travellers] ), REMOVEFILTERS ( 'P1_Year' ), 'P1_AirTravellers'[Year] = 2023, 'P1_AirTravellers'[Direction] = "Entry", 'P1_AirTravellers'[Traveller] = "Non-residents" ),
+    CALCULATE ( SUM ( 'P1_AirTravellers'[AllModesTravellers] ), REMOVEFILTERS ( 'P1_Year' ), 'P1_AirTravellers'[Year] = 2023, 'P1_AirTravellers'[Direction] = "Entry", 'P1_AirTravellers'[Traveller] = "Non-residents" )
+)
+
+-- Home table: P2_Quarters   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Passengers per quarter =
+CALCULATE ( SUM ( 'P2_Quarters'[Value] ), 'P2_Quarters'[Indicator] = "Passengers" )
+
+-- Home table: P2_Quarters   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Flights per quarter =
+CALCULATE ( SUM ( 'P2_Quarters'[Value] ), 'P2_Quarters'[Indicator] = "Flights" )
+
+-- Home table: P2_Quarters   |   Folder: 2. Result indicators (RI)   |   Format: +0.0%;-0.0%;0.0%
+% Passenger change vs same quarter a year earlier =
+VAR ThisYear = SELECTEDVALUE ( 'P2_Period'[Year] )
+VAR ThisQuarter = SELECTEDVALUE ( 'P2_Period'[Quarter] )
+VAR PreviousValue = CALCULATE ( [# Passengers per quarter], REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = ThisYear - 1, 'P2_Period'[Quarter] = ThisQuarter )
+RETURN
+    IF ( NOT ISBLANK ( ThisQuarter ) && NOT ISBLANK ( PreviousValue ) && NOT ISBLANK ( [# Passengers per quarter] ),
+        DIVIDE ( [# Passengers per quarter], PreviousValue ) - 1 )
+
+-- Home table: P2_Quarters   |   Folder: 2. Result indicators (RI)   |   Format: +0.0%;-0.0%;0.0%
+% Passenger growth 2022–2024, by quarter =
+VAR SelectedQuarters = VALUES ( 'P2_Period'[Quarter] )
+VAR NewValue = CALCULATE ( [# Passengers per quarter], REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2024, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ) )
+VAR OldValue = CALCULATE ( [# Passengers per quarter], REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2022, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ) )
+VAR NewBlocks = CALCULATE ( COUNTROWS ( 'P2_Quarters' ), REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2024, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ) )
+VAR OldBlocks = CALCULATE ( COUNTROWS ( 'P2_Quarters' ), REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2022, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ) )
+RETURN
+    IF ( NewBlocks = OldBlocks && NOT ISBLANK ( NewValue ) && NOT ISBLANK ( OldValue ), DIVIDE ( NewValue, OldValue ) - 1 )
+
+-- Home table: P2_Quarters   |   Folder: 2. Result indicators (RI)   |   Format: +0.0%;-0.0%;0.0%
+% Flight growth 2022–2024, by quarter =
+VAR SelectedQuarters = VALUES ( 'P2_Period'[Quarter] )
+VAR NewValue = CALCULATE ( [# Flights per quarter], REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2024, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ), 'Dim_Airport'[AirportCode] = "OACA", 'P2_Quarters'[Indicator] = "Flights" )
+VAR OldValue = CALCULATE ( [# Flights per quarter], REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2022, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ), 'Dim_Airport'[AirportCode] = "OACA", 'P2_Quarters'[Indicator] = "Flights" )
+VAR NewBlocks = CALCULATE ( COUNTROWS ( 'P2_Quarters' ), REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2024, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ), 'Dim_Airport'[AirportCode] = "OACA", 'P2_Quarters'[Indicator] = "Flights" )
+VAR OldBlocks = CALCULATE ( COUNTROWS ( 'P2_Quarters' ), REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2022, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ), 'Dim_Airport'[AirportCode] = "OACA", 'P2_Quarters'[Indicator] = "Flights" )
+RETURN
+    IF ( NewBlocks = OldBlocks && NOT ISBLANK ( NewValue ) && NOT ISBLANK ( OldValue ), DIVIDE ( NewValue, OldValue ) - 1 )
+
+-- Home table: P2_Quarters   |   Folder: 2. Result indicators (RI)   |   Format: #,0
+# Passengers in block, complete periods only =
+VAR BlocksExpected = COUNTROWS ( 'P2_Period' )
+VAR BlocksPublished = CALCULATE ( DISTINCTCOUNT ( 'P2_Quarters'[PeriodID] ), 'P2_Quarters'[Indicator] = "Passengers" )
+RETURN
+    IF ( BlocksPublished = BlocksExpected, [# Passengers per quarter] )
+
+-- Home table: P1_Annual   |   Folder: 3. Performance indicators (PI)   |   Format: #,0
+# Flights per day =
+DIVIDE ( [# Flights], SUM ( 'P1_Annual'[Days] ) )
+
+-- Home table: P1_Annual   |   Folder: 3. Performance indicators (PI)   |   Format: #,0
+# Passengers per flight =
+DIVIDE ( [# Passengers], [# Flights] )
+
+-- Home table: P1_Annual   |   Folder: 3. Performance indicators (PI)   |   Format: #,0
+# Flights per day 2024 =
+CALCULATE ( [# Flights per day], REMOVEFILTERS ( 'P1_Year' ), 'P1_Annual'[Year] = 2024 )
+
+-- Home table: P1_Annual   |   Folder: 3. Performance indicators (PI)   |   Format: +0.0%;-0.0%;0.0%
+% Gap INS vs Eurostat =
+DIVIDE ( SUM ( 'P1_Annual'[Eurostat_Passengers] ), CALCULATE ( SUM ( 'P1_Annual'[Passengers] ), NOT ISBLANK ( 'P1_Annual'[Eurostat_Passengers] ) ) ) - 1
+
+-- Home table: P2_Quarters   |   Folder: 3. Performance indicators (PI)   |   Format: #,0
+# Passengers per day, by quarter =
+DIVIDE ( [# Passengers per quarter], CALCULATE ( SUM ( 'P2_Quarters'[Days] ), 'P2_Quarters'[Indicator] = "Passengers" ) )
+
+-- Home table: P2_Quarters   |   Folder: 3. Performance indicators (PI)   |   Format: #,0
+# Passengers per flight, by quarter =
+CALCULATE ( DIVIDE ( [# Passengers per quarter], [# Flights per quarter] ), 'Dim_Airport'[AirportCode] = "OACA" )
+
+-- Home table: P2_Quarters   |   Folder: 3. Performance indicators (PI)   |   Format: 0.0%
+% Share of the year's passengers =
+VAR ThisYear = SELECTEDVALUE ( 'P2_Period'[Year] )
+VAR BlocksInYear = CALCULATE ( DISTINCTCOUNT ( 'P2_Quarters'[PeriodID] ), REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = ThisYear, 'P2_Quarters'[Indicator] = "Passengers" )
+RETURN
+    IF ( BlocksInYear = 3,
+        DIVIDE ( [# Passengers per quarter], CALCULATE ( [# Passengers per quarter], REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = ThisYear ) ) )
+
+-- Home table: P2_Quarters   |   Folder: 3. Performance indicators (PI)   |   Format: 0.00
+# Seasonality ratio =
+VAR ThisYear = SELECTEDVALUE ( 'P2_Period'[Year] )
+VAR Peak = CALCULATE ( [# Passengers per day, by quarter], REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = ThisYear, 'P2_Period'[Quarter] = "Q2+Q3" )
+VAR Low = CALCULATE ( [# Passengers per day, by quarter], REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = ThisYear, 'P2_Period'[Quarter] = "Q1" )
+RETURN
+    DIVIDE ( Peak, Low )
+
+-- Home table: P2_RunningTotals   |   Folder: 3. Performance indicators (PI)   |   Format: 0.0%
+% Rebuilt values (Part 2) =
+DIVIDE ( CALCULATE ( COUNTROWS ( 'P2_RunningTotals' ), 'P2_RunningTotals'[IsRebuilt] = TRUE () ), COUNTROWS ( 'P2_RunningTotals' ) )
+
+-- Home table: DQ_Corrections   |   Folder: 3. Performance indicators (PI)   |   Format: #,0
+# Errors found =
+COUNTROWS ( 'DQ_Corrections' )
+
+-- Home table: DQ_Conflicts   |   Folder: 3. Performance indicators (PI)   |   Format: #,0
+# Conflicting figures =
+CALCULATE ( COUNTROWS ( 'DQ_Conflicts' ), 'DQ_Conflicts'[Kind] = "Different figure" )
+
+-- Home table: P1_AirportYear   |   Folder: 4. Key performance indicators (KPI)   |   Format: 0.0%
+% Capacity used 2024 =
+VAR Passengers2024 = CALCULATE ( SUM ( 'P1_AirportYear'[Value] ), REMOVEFILTERS ( 'P1_Year' ), 'P1_AirportYear'[Year] = 2024, 'P1_AirportYear'[Indicator] = "Passengers" )
+VAR Capacity = SUM ( 'Dim_Airport'[AnnualCapacity_pax] )
+RETURN
+    IF ( NOT ISBLANK ( Capacity ), DIVIDE ( Passengers2024, Capacity ) )
+
+-- Home table: P1_AirportYear   |   Folder: 4. Key performance indicators (KPI)   |   Format: 0.0%
+% Enfidha capacity used 2024 =
+CALCULATE ( [% Capacity used 2024], 'Dim_Airport'[AirportCode] = "NBE" )
+
+-- Home table: P1_AirportYear   |   Folder: 4. Key performance indicators (KPI)   |   Format: 0.0%
+% Tunis-Carthage share of passengers 2024 =
+DIVIDE (
+    CALCULATE ( SUM ( 'P1_AirportYear'[Value] ), REMOVEFILTERS ( 'P1_Year' ), 'P1_AirportYear'[Year] = 2024, 'P1_AirportYear'[Indicator] = "Passengers", 'Dim_Airport'[AirportCode] = "TUN" ),
+    CALCULATE ( SUM ( 'P1_AirportYear'[Value] ), REMOVEFILTERS ( 'P1_Year' ), REMOVEFILTERS ( 'Dim_Airport' ), 'P1_AirportYear'[Year] = 2024, 'P1_AirportYear'[Indicator] = "Passengers" )
+)
+
+-- Home table: P1_AirportYear   |   Folder: 4. Key performance indicators (KPI)   |   Format: 0.0%
+% Monastir capacity used 2024 =
+CALCULATE ( [% Capacity used 2024], 'Dim_Airport'[AirportCode] = "MIR" )
+
+-- Home table: P2_Quarters   |   Folder: 4. Key performance indicators (KPI)   |   Format: 0.00
+# Seasonality ratio 2024, OACA airports =
+CALCULATE ( [# Seasonality ratio], 'P2_Period'[Year] = 2024, 'Dim_Airport'[AirportCode] = "OACA" )
+
+-- Home table: PressFigures_Clean   |   Folder: 4. Key performance indicators (KPI)   |   Format: 0.0%
+% Figures with a source link =
+DIVIDE ( CALCULATE ( COUNTROWS ( 'PressFigures_Clean' ), NOT ISBLANK ( 'PressFigures_Clean'[Source_URL] ) ), COUNTROWS ( 'PressFigures_Clean' ) )
+
+-- Home table: P1_AirportYear   |   Folder: 4. Key performance indicators (KPI)\Status
+Status - % Tunis-Carthage share of passengers 2024 =
+VAR v = [% Tunis-Carthage share of passengers 2024] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v < 0.55, "Green", v <= 0.60, "Amber", "Red" ) )
+
+-- Home table: P1_AirportYear   |   Folder: 4. Key performance indicators (KPI)\Status
+Status - % Enfidha capacity used 2024 =
+VAR v = [% Enfidha capacity used 2024] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v >= 0.25, "Green", v >= 0.20, "Amber", "Red" ) )
+
+-- Home table: P2_Quarters   |   Folder: 4. Key performance indicators (KPI)\Status
+Status - # Seasonality ratio 2024, OACA airports =
+VAR v = [# Seasonality ratio 2024, OACA airports] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v <= 1.50, "Green", v <= 1.65, "Amber", "Red" ) )
+
+-- Home table: PressFigures_Clean   |   Folder: 4. Key performance indicators (KPI)\Status
+Status - % Figures with a source link =
+VAR v = [% Figures with a source link] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v >= 1, "Green", v >= 0.98, "Amber", "Red" ) )
+
+-- Home table: P1_Annual   |   Folder: 5. Building blocks   |   Format: #,0
+# Flights 2019 =
+CALCULATE ( [# Flights], REMOVEFILTERS ( 'P1_Year' ), REMOVEFILTERS ( 'P1_Annual' ), 'P1_Annual'[Year] = 2019 )
+
+-- Home table: P1_Annual   |   Folder: 5. Building blocks   |   Format: #,0
+# Passengers 2019 =
+CALCULATE ( [# Passengers], REMOVEFILTERS ( 'P1_Year' ), REMOVEFILTERS ( 'P1_Annual' ), 'P1_Annual'[Year] = 2019 )
+
+-- Home table: P1_AirportYear   |   Folder: 5. Building blocks   |   Format: 0.0%
+% Airport share of passengers =
+DIVIDE (
+    CALCULATE ( SUM ( 'P1_AirportYear'[Value] ), 'P1_AirportYear'[Indicator] = "Passengers" ),
+    CALCULATE ( SUM ( 'P1_AirportYear'[Value] ), 'P1_AirportYear'[Indicator] = "Passengers", REMOVEFILTERS ( 'Dim_Airport' ) )
+)
+
+-- Home table: P2_Quarters   |   Folder: 5. Building blocks   |   Format: #,0
+# OACA passengers per quarter =
+CALCULATE ( [# Passengers per quarter], 'Dim_Airport'[AirportCode] = "OACA" )
+
+-- Home table: P2_Quarters   |   Folder: 5. Building blocks   |   Format: #,0
+# OACA passengers per day, by quarter =
+CALCULATE ( [# Passengers per day, by quarter], 'Dim_Airport'[AirportCode] = "OACA" )
+
+-- Home table: P2_Quarters   |   Folder: 5. Building blocks   |   Format: 0.0%
+% OACA share of the year's passengers =
+CALCULATE ( [% Share of the year's passengers], 'Dim_Airport'[AirportCode] = "OACA" )
+
+-- Home table: P2_Quarters   |   Folder: 5. Building blocks   |   Format: 0.00
+# OACA seasonality ratio =
+CALCULATE ( [# Seasonality ratio], 'Dim_Airport'[AirportCode] = "OACA" )
+
+-- Home table: P2_RunningTotals   |   Folder: 5. Building blocks   |   Format: #,0
+# Running totals (Part 2) =
+COUNTROWS ( 'P2_RunningTotals' )
+
+-- Home table: PressFigures_Clean   |   Folder: 5. Building blocks   |   Format: #,0
+# Clean figures =
+COUNTROWS ( 'PressFigures_Clean' )
+
+-- Home table: DQ_CleaningSteps   |   Folder: 5. Building blocks   |   Format: #,0
+# Figures =
+SUM ( 'DQ_CleaningSteps'[Figures] )
+
+-- Home table: DQ_CleaningSteps   |   Folder: 5. Building blocks   |   Format: #,0
+# Figures collected =
+CALCULATE ( [# Figures], 'DQ_CleaningSteps'[Step] = "1. Collected from the web" )
+
+-- Home table: DQ_Checks   |   Folder: 5. Data quality   |   Format: 0
+# Checks =
+COUNTROWS ( 'DQ_Checks' ) + 0
+
+-- Home table: DQ_Checks   |   Folder: 5. Data quality   |   Format: 0
+# Checks passed =
+CALCULATE ( COUNTROWS ( 'DQ_Checks' ), 'DQ_Checks'[Status] IN { "Passed", "Warning" } ) + 0
+
+-- Home table: DQ_Checks   |   Folder: 5. Data quality   |   Format: 0.0%
+% Checks passed =
+DIVIDE ( [# Checks passed], [# Checks] )
+
+-- Home table: DQ_Checks   |   Folder: 5. Data quality   |   Format: 0.0%
+DQ KPI % =
+[% Checks passed]
+
+-- Home table: DQ_Checks   |   Folder: 5. Data quality   |   Format: 0
+# Warnings =
+CALCULATE ( COUNTROWS ( 'DQ_Checks' ), 'DQ_Checks'[Status] = "Warning" ) + 0
+
+-- Home table: DQ_Checks   |   Folder: 5. Data quality   |   Format: 0
+# Errors =
+CALCULATE ( COUNTROWS ( 'DQ_Checks' ), 'DQ_Checks'[Status] IN { "Error", "Fatal" } ) + 0
+
+-- Home table: DQ_Issues   |   Folder: 5. Data quality   |   Format: 0
+# Issues =
+COUNTROWS ( 'DQ_Issues' ) + 0
+
+-- Home table: DQ_Issues   |   Folder: 5. Data quality   |   Format: 0
+# Open issues =
+CALCULATE ( COUNTROWS ( 'DQ_Issues' ), LEFT ( 'DQ_Issues'[Status], 4 ) = "Open" ) + 0
+
+-- Home table: Data_Dictionary   |   Folder: 5. Data quality   |   Format: 0
+# Columns documented =
+COUNTROWS ( 'Data_Dictionary' ) + 0
+
+-- Home table: Data_Dictionary   |   Folder: 5. Data quality   |   Format: 0
+# Critical data elements =
+CALCULATE ( COUNTROWS ( 'Data_Dictionary' ), 'Data_Dictionary'[Critical data element] = "Yes" ) + 0
+
+-- Home table: DQ_LoadLog   |   Folder: 5. Data quality   |   Format: 0
+# Loads failed =
+CALCULATE ( COUNTROWS ( 'DQ_LoadLog' ), 'DQ_LoadLog'[Status] = "Failed" ) + 0
+
+-- Home table: DQ_LoadLog   |   Folder: 5. Data quality   |   Format: dd/mm/yyyy hh:nn
+Last refresh =
+MAX ( 'DQ_LoadLog'[Run at] )
+
+-- Home table: P1_Annual   |   Folder: 6. Formatting (colours and labels)
+Detail - % Flights 2024 vs 2019 =
+FORMAT ( [# Flights 2024], "#,0" ) & " flights in 2024 vs " & FORMAT ( [# Flights 2019], "#,0" ) & " in 2019"
+
+-- Home table: P1_Annual   |   Folder: 6. Formatting (colours and labels)
+Detail - # Flights 2024 =
+FORMAT ( [# Flights per day 2024], "#,0" ) & " flights a day; " & FORMAT ( CALCULATE ( [% Flights change vs previous year], 'P1_Year'[Year] = 2024 ), "+0.0%;-0.0%;0.0%" ) & " vs 2023"
+
+-- Home table: P1_AirportYear   |   Folder: 6. Formatting (colours and labels)
+Color - % Tunis-Carthage share of passengers 2024 =
+SWITCH ( [Status - % Tunis-Carthage share of passengers 2024], "Green", "#2E7D32", "Amber", "#B7791F", "Red", "#C8102E" )
+
+-- Home table: P1_AirportYear   |   Folder: 6. Formatting (colours and labels)
+Label - % Tunis-Carthage share of passengers 2024 =
+[Status - % Tunis-Carthage share of passengers 2024] & " · green < 55% · red > 60%"
+
+-- Home table: P1_AirportYear   |   Folder: 6. Formatting (colours and labels)
+Color - % Enfidha capacity used 2024 =
+SWITCH ( [Status - % Enfidha capacity used 2024], "Green", "#2E7D32", "Amber", "#B7791F", "Red", "#C8102E" )
+
+-- Home table: P1_AirportYear   |   Folder: 6. Formatting (colours and labels)
+Label - % Enfidha capacity used 2024 =
+[Status - % Enfidha capacity used 2024] & " · green ≥ 25% · red < 20%"
+
+-- Home table: P2_Quarters   |   Folder: 6. Formatting (colours and labels)
+Color - # Seasonality ratio 2024, OACA airports =
+SWITCH ( [Status - # Seasonality ratio 2024, OACA airports], "Green", "#2E7D32", "Amber", "#B7791F", "Red", "#C8102E" )
+
+-- Home table: P2_Quarters   |   Folder: 6. Formatting (colours and labels)
+Label - # Seasonality ratio 2024, OACA airports =
+[Status - # Seasonality ratio 2024, OACA airports] & " · green ≤ 1.50 · red > 1.65"
+
+-- Home table: PressFigures_Clean   |   Folder: 6. Formatting (colours and labels)
+Color - % Figures with a source link =
+SWITCH ( [Status - % Figures with a source link], "Green", "#2E7D32", "Amber", "#B7791F", "Red", "#C8102E" )
+
+-- Home table: PressFigures_Clean   |   Folder: 6. Formatting (colours and labels)
+Label - % Figures with a source link =
+[Status - % Figures with a source link] & " · green 100% · red < 98%"
+
+-- Home table: DQ_Checks   |   Folder: 6. Formatting (colours and labels)
+Color - Check status =
+SWITCH ( SELECTEDVALUE ( 'DQ_Checks'[Status] ), "Passed", "#1E6B23", "Warning", "#7A4F00", "Error", "#9C0006", "Fatal", "#7F0000" )
+
+-- Home table: DQ_Checks   |   Folder: 6. Formatting (colours and labels)
+Color - Check status background =
+SWITCH ( SELECTEDVALUE ( 'DQ_Checks'[Status] ), "Passed", "#E5F4E4", "Warning", "#FFF1D0", "Error", "#FBE3E6", "Fatal", "#F4B6BE" )
+
+-- Home table: DQ_Checks   |   Folder: 6. Formatting (colours and labels)
+Color - DQ KPI =
+VAR v = [% Checks passed] RETURN SWITCH ( TRUE (), ISBLANK ( v ), BLANK (), v >= 0.95, "#1E6B23", v >= 0.90, "#7A4F00", "#9C0006" )
+
+-- Home table: DQ_Checks   |   Folder: 6. Formatting (colours and labels)
+Color - DQ KPI background =
+VAR v = [% Checks passed] RETURN SWITCH ( TRUE (), ISBLANK ( v ), BLANK (), v >= 0.95, "#E5F4E4", v >= 0.90, "#FFF1D0", "#FBE3E6" )
+
+-- Home table: DQ_Issues   |   Folder: 6. Formatting (colours and labels)
+Color - Issue severity =
+SWITCH ( SELECTEDVALUE ( 'DQ_Issues'[Severity] ), "Error", "#9C0006", "Warning", "#7A4F00" )
+
+-- Home table: DQ_LoadLog   |   Folder: 6. Formatting (colours and labels)
+Color - Load status =
+SWITCH ( LEFT ( SELECTEDVALUE ( 'DQ_LoadLog'[Status] ), 7 ), "Success", "#1E6B23", "Failed", "#9C0006" )
+
+-- Home table: P1_Annual   |   Folder: 1. Key result indicators (KRI)   |   Format: #,0
+# Passengers 2024 =
+CALCULATE ( [# Passengers], REMOVEFILTERS ( 'P1_Year' ), 'P1_Annual'[Year] = 2024 )
+
+-- Home table: P2_Quarters   |   Folder: 1. Key result indicators (KRI)   |   Format: +0.0%;-0.0%;0.0%
+% OACA passenger growth 2022–2024, by quarter =
+VAR SelectedQuarters = VALUES ( 'P2_Period'[Quarter] )
+VAR NewValue = CALCULATE ( [# Passengers per quarter], REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2024, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ), 'Dim_Airport'[AirportCode] = "OACA" )
+VAR OldValue = CALCULATE ( [# Passengers per quarter], REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2022, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ), 'Dim_Airport'[AirportCode] = "OACA" )
+VAR NewBlocks = CALCULATE ( COUNTROWS ( 'P2_Quarters' ), REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2024, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ), 'Dim_Airport'[AirportCode] = "OACA" )
+VAR OldBlocks = CALCULATE ( COUNTROWS ( 'P2_Quarters' ), REMOVEFILTERS ( 'P2_Period' ), 'P2_Period'[Year] = 2022, TREATAS ( SelectedQuarters, 'P2_Period'[Quarter] ), 'Dim_Airport'[AirportCode] = "OACA" )
+RETURN
+    IF ( NewBlocks = OldBlocks && NOT ISBLANK ( NewValue ) && NOT ISBLANK ( OldValue ), DIVIDE ( NewValue, OldValue ) - 1 )
+
+-- Home table: P1_Annual   |   Folder: 2. Result indicators (RI)   |   Format: +0.0%;-0.0%;0.0%
+% Flights vs 2019 =
+IF ( NOT ISBLANK ( [# Flights] ), DIVIDE ( [# Flights], [# Flights 2019] ) - 1 )
+
+-- Home table: P1_Annual   |   Folder: 2. Result indicators (RI)   |   Format: +0.0%;-0.0%;0.0%
+% Passengers vs 2019 =
+IF ( NOT ISBLANK ( [# Passengers] ), DIVIDE ( [# Passengers], [# Passengers 2019] ) - 1 )
+
+-- Home table: P1_Annual   |   Folder: 2. Result indicators (RI)   |   Format: +0.0%;-0.0%;0.0%
+% Drop in flights 2020 vs 2019 =
+CALCULATE ( [% Flights vs 2019], REMOVEFILTERS ( 'P1_Year' ), 'P1_Annual'[Year] = 2020 )
+
+-- Home table: DQ_Corrections   |   Folder: 3. Performance indicators (PI)   |   Format: 0.0%
+% Printed figures with an error =
+DIVIDE ( [# Errors found], [# Figures collected] )
+
+-- Home table: P1_Annual   |   Folder: 4. Key performance indicators (KPI)\Status
+Status - # Passengers 2024 =
+VAR v = [# Passengers 2024] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v >= 11819000, "Green", v >= 10637100, "Amber", "Red" ) )
+
+-- Home table: P2_Quarters   |   Folder: 4. Key performance indicators (KPI)\Status
+Status - % OACA passenger growth 2022–2024 =
+VAR v = MINX ( { "Q1", "Q2+Q3", "Q4" }, VAR q = [Value] RETURN CALCULATE ( [% OACA passenger growth 2022–2024, by quarter], 'P2_Period'[Quarter] = q ) )
+RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v >= 0.20, "Green", v >= 0, "Amber", "Red" ) )
+
+-- Home table: DQ_Checks   |   Folder: 4. Key performance indicators (KPI)\Status
+Status - % Checks passed =
+VAR v = [% Checks passed] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v >= 0.95, "Green", v >= 0.90, "Amber", "Red" ) )
+
+-- Home table: P1_Annual   |   Folder: 6. Formatting (colours and labels)
+Detail - % Passengers 2024 vs 2019 =
+FORMAT ( [# Passengers 2024], "#,0" ) & " passengers vs " & FORMAT ( [# Passengers 2019], "#,0" ) & " in 2019"
+
+-- Home table: P1_Annual   |   Folder: 6. Formatting (colours and labels)
+Color - # Passengers 2024 =
+SWITCH ( [Status - # Passengers 2024], "Green", "#2E7D32", "Amber", "#B7791F", "Red", "#C8102E" )
+
+-- Home table: P2_Quarters   |   Folder: 6. Formatting (colours and labels)
+Detail - % OACA passenger growth 2022–2024 =
+"Q1 " & FORMAT ( CALCULATE ( [% OACA passenger growth 2022–2024, by quarter], 'P2_Period'[Quarter] = "Q1" ), "+0.0%;-0.0%;0.0%" ) & " · Q2+Q3 " & FORMAT ( CALCULATE ( [% OACA passenger growth 2022–2024, by quarter], 'P2_Period'[Quarter] = "Q2+Q3" ), "+0.0%;-0.0%;0.0%" ) & " · Q4 " & FORMAT ( CALCULATE ( [% OACA passenger growth 2022–2024, by quarter], 'P2_Period'[Quarter] = "Q4" ), "+0.0%;-0.0%;0.0%" )
+
+-- Home table: P2_Quarters   |   Folder: 6. Formatting (colours and labels)
+Color - % OACA passenger growth 2022–2024 =
+SWITCH ( [Status - % OACA passenger growth 2022–2024], "Green", "#2E7D32", "Amber", "#B7791F", "Red", "#C8102E" )
+
+-- Home table: DQ_Checks   |   Folder: 6. Formatting (colours and labels)
+Color - % Checks passed =
+SWITCH ( [Status - % Checks passed], "Green", "#2E7D32", "Amber", "#B7791F", "Red", "#C8102E" )
+
+-- Home table: DQ_Checks   |   Folder: 6. Formatting (colours and labels)
+Label - % Checks passed =
+[Status - % Checks passed] & " · green ≥ 95% · red < 90%"
+
+-- Home table: P1_Annual   |   Folder: 1. Key result indicators (KRI)   |   Format: +0.0%;-0.0%;0.0%
+% Flights 2024 vs 2019 =
+CALCULATE ( [% Flights vs 2019], REMOVEFILTERS ( 'P1_Year' ), 'P1_Annual'[Year] = 2024 )
+
+-- Home table: P1_Annual   |   Folder: 1. Key result indicators (KRI)   |   Format: +0.0%;-0.0%;0.0%
+% Passengers 2024 vs 2019 =
+CALCULATE ( [% Passengers vs 2019], REMOVEFILTERS ( 'P1_Year' ), 'P1_Annual'[Year] = 2024 )
+
+-- Home table: P1_Annual   |   Folder: 4. Key performance indicators (KPI)\Status
+Status - % Flights 2024 vs 2019 =
+VAR v = [% Flights 2024 vs 2019] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v >= 0, "Green", v >= -0.10, "Amber", "Red" ) )
+
+-- Home table: P1_Annual   |   Folder: 4. Key performance indicators (KPI)\Status
+Status - % Passengers 2024 vs 2019 =
+VAR v = [% Passengers 2024 vs 2019] RETURN IF ( ISBLANK ( v ), BLANK (), SWITCH ( TRUE (), v >= 0, "Green", v >= -0.10, "Amber", "Red" ) )
+
+-- Home table: P1_Annual   |   Folder: 6. Formatting (colours and labels)
+Color - % Flights 2024 vs 2019 =
+SWITCH ( [Status - % Flights 2024 vs 2019], "Green", "#2E7D32", "Amber", "#B7791F", "Red", "#C8102E" )
+
+-- Home table: P1_Annual   |   Folder: 6. Formatting (colours and labels)
+Color - % Passengers 2024 vs 2019 =
+SWITCH ( [Status - % Passengers 2024 vs 2019], "Green", "#2E7D32", "Amber", "#B7791F", "Red", "#C8102E" )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+Scorecard value =
+VAR k = SELECTEDVALUE ( 'KPI_Scorecard'[Indicator] )
+RETURN
+    SWITCH (
+        k,
+        "% Tunis-Carthage share of passengers 2024", FORMAT ( [% Tunis-Carthage share of passengers 2024], "0.0%" ),
+        "% Capacity used 2024", "Enfidha " & FORMAT ( [% Enfidha capacity used 2024], "0.0%" ) & " · Monastir " & FORMAT ( [% Monastir capacity used 2024], "0.0%" ),
+        "# Seasonality ratio 2024, OACA airports", FORMAT ( [# Seasonality ratio 2024, OACA airports], "0.00" ) & " (2022: " & FORMAT ( CALCULATE ( [# Seasonality ratio], 'P2_Period'[Year] = 2022, 'Dim_Airport'[AirportCode] = "OACA" ), "0.00" ) & ", 2023: " & FORMAT ( CALCULATE ( [# Seasonality ratio], 'P2_Period'[Year] = 2023, 'Dim_Airport'[AirportCode] = "OACA" ), "0.00" ) & ")",
+        "% Checks passed", FORMAT ( [% Checks passed], "0.0%" ) & " (" & FORMAT ( [# Checks passed], "0" ) & " of " & FORMAT ( [# Checks], "0" ) & ")",
+        "% Figures with a source link", FORMAT ( [% Figures with a source link], "0%" ) & " (" & FORMAT ( [# Clean figures], "#,0" ) & " clean figures)",
+        "% Flights 2024 vs 2019", FORMAT ( [% Flights 2024 vs 2019], "+0.0%;-0.0%;0.0%" ) & " (" & FORMAT ( [# Flights 2024], "#,0" ) & " vs " & FORMAT ( [# Flights 2019], "#,0" ) & ")",
+        "% Passengers 2024 vs 2019", FORMAT ( [% Passengers 2024 vs 2019], "+0.0%;-0.0%;0.0%" ) & " (" & FORMAT ( [# Passengers 2024], "#,0" ) & " vs " & FORMAT ( [# Passengers 2019], "#,0" ) & ")",
+        "# Passengers 2024", FORMAT ( [# Passengers 2024], "#,0" ),
+        "% OACA passenger growth 2022–2024, by quarter", "Q1 " & FORMAT ( CALCULATE ( [% OACA passenger growth 2022–2024, by quarter], 'P2_Period'[Quarter] = "Q1" ), "+0.0%;-0.0%;0.0%" ) & " · Q2+Q3 " & FORMAT ( CALCULATE ( [% OACA passenger growth 2022–2024, by quarter], 'P2_Period'[Quarter] = "Q2+Q3" ), "+0.0%;-0.0%;0.0%" ) & " · Q4 " & FORMAT ( CALCULATE ( [% OACA passenger growth 2022–2024, by quarter], 'P2_Period'[Quarter] = "Q4" ), "+0.0%;-0.0%;0.0%" ) & " (year " & FORMAT ( [% OACA passenger growth 2022–2024, by quarter], "+0.0%;-0.0%;0.0%" ) & ")",
+        "# Flights", FORMAT ( [# Flights 2024], "#,0" ) & " in 2024 (" & FORMAT ( CALCULATE ( [# Flights], 'P1_Annual'[Year] = 2020 ), "#,0" ) & " in 2020)",
+        "% Drop in flights 2020 vs 2019", FORMAT ( [% Drop in flights 2020 vs 2019], "+0.0%;-0.0%;0.0%" ),
+        "% Flights change vs previous year", FORMAT ( CALCULATE ( [% Flights change vs previous year], 'P1_Year'[Year] = 2024 ), "+0.0%;-0.0%;0.0%" ) & " in 2024",
+        "# Passengers per quarter", "2024: " & "Q1 " & FORMAT ( CALCULATE ( [# OACA passengers per quarter], 'P2_Period'[Quarter] = "Q1", 'P2_Period'[Year] = 2024 ), "#,0" ) & " · Q2+Q3 " & FORMAT ( CALCULATE ( [# OACA passengers per quarter], 'P2_Period'[Quarter] = "Q2+Q3", 'P2_Period'[Year] = 2024 ), "#,0" ) & " · Q4 " & FORMAT ( CALCULATE ( [# OACA passengers per quarter], 'P2_Period'[Quarter] = "Q4", 'P2_Period'[Year] = 2024 ), "#,0" ),
+        "# Flights per quarter", "2024: " & "Q1 " & FORMAT ( CALCULATE ( [# Flights per quarter], 'P2_Period'[Quarter] = "Q1", 'P2_Period'[Year] = 2024, 'Dim_Airport'[AirportCode] = "OACA" ), "#,0" ) & " · Q2+Q3 " & FORMAT ( CALCULATE ( [# Flights per quarter], 'P2_Period'[Quarter] = "Q2+Q3", 'P2_Period'[Year] = 2024, 'Dim_Airport'[AirportCode] = "OACA" ), "#,0" ) & " · Q4 " & FORMAT ( CALCULATE ( [# Flights per quarter], 'P2_Period'[Quarter] = "Q4", 'P2_Period'[Year] = 2024, 'Dim_Airport'[AirportCode] = "OACA" ), "#,0" ),
+        "% Passenger change vs same quarter a year earlier", "2024: " & "Q1 " & FORMAT ( CALCULATE ( [% Passenger change vs same quarter a year earlier], 'P2_Period'[Quarter] = "Q1", 'P2_Period'[Year] = 2024, 'Dim_Airport'[AirportCode] = "OACA" ), "+0.0%;-0.0%;0.0%" ) & " · Q2+Q3 " & FORMAT ( CALCULATE ( [% Passenger change vs same quarter a year earlier], 'P2_Period'[Quarter] = "Q2+Q3", 'P2_Period'[Year] = 2024, 'Dim_Airport'[AirportCode] = "OACA" ), "+0.0%;-0.0%;0.0%" ) & " · Q4 " & FORMAT ( CALCULATE ( [% Passenger change vs same quarter a year earlier], 'P2_Period'[Quarter] = "Q4", 'P2_Period'[Year] = 2024, 'Dim_Airport'[AirportCode] = "OACA" ), "+0.0%;-0.0%;0.0%" ),
+        "% Flight growth 2022–2024, by quarter", "Q1 " & FORMAT ( CALCULATE ( [% Flight growth 2022–2024, by quarter], 'P2_Period'[Quarter] = "Q1", 'Dim_Airport'[AirportCode] = "OACA" ), "+0.0%;-0.0%;0.0%" ) & " · Q2+Q3 " & FORMAT ( CALCULATE ( [% Flight growth 2022–2024, by quarter], 'P2_Period'[Quarter] = "Q2+Q3", 'Dim_Airport'[AirportCode] = "OACA" ), "+0.0%;-0.0%;0.0%" ) & " · Q4 " & FORMAT ( CALCULATE ( [% Flight growth 2022–2024, by quarter], 'P2_Period'[Quarter] = "Q4", 'Dim_Airport'[AirportCode] = "OACA" ), "+0.0%;-0.0%;0.0%" ),
+        "% Flights linked to Europe 2023", FORMAT ( [% Flights linked to Europe 2023], "0.0%" ),
+        "# Foreign visitors arriving by plane 2023", FORMAT ( [# Foreign visitors arriving by plane 2023], "#,0" ),
+        "% Foreign visitors arriving by plane 2023", FORMAT ( [% Foreign visitors arriving by plane 2023], "0.0%" ),
+        "# Flights per day 2024", FORMAT ( [# Flights per day 2024], "#,0" ),
+        "# Passengers per flight", FORMAT ( CALCULATE ( [# Passengers per flight], 'P1_Annual'[Year] = 2024 ), "#,0" ) & " in 2024 (" & FORMAT ( CALCULATE ( [# Passengers per flight], 'P1_Annual'[Year] = 2019 ), "#,0" ) & " in 2019)",
+        "# Passengers per day, by quarter", "2024: " & "Q1 " & FORMAT ( CALCULATE ( [# OACA passengers per day, by quarter], 'P2_Period'[Quarter] = "Q1", 'P2_Period'[Year] = 2024 ), "#,0" ) & " · Q2+Q3 " & FORMAT ( CALCULATE ( [# OACA passengers per day, by quarter], 'P2_Period'[Quarter] = "Q2+Q3", 'P2_Period'[Year] = 2024 ), "#,0" ) & " · Q4 " & FORMAT ( CALCULATE ( [# OACA passengers per day, by quarter], 'P2_Period'[Quarter] = "Q4", 'P2_Period'[Year] = 2024 ), "#,0" ),
+        "# Passengers per flight, by quarter", "2024: " & "Q1 " & FORMAT ( CALCULATE ( [# Passengers per flight, by quarter], 'P2_Period'[Quarter] = "Q1", 'P2_Period'[Year] = 2024 ), "#,0" ) & " · Q2+Q3 " & FORMAT ( CALCULATE ( [# Passengers per flight, by quarter], 'P2_Period'[Quarter] = "Q2+Q3", 'P2_Period'[Year] = 2024 ), "#,0" ) & " · Q4 " & FORMAT ( CALCULATE ( [# Passengers per flight, by quarter], 'P2_Period'[Quarter] = "Q4", 'P2_Period'[Year] = 2024 ), "#,0" ),
+        "% Share of the year's passengers", "2024: " & "Q1 " & FORMAT ( CALCULATE ( [% OACA share of the year's passengers], 'P2_Period'[Quarter] = "Q1", 'P2_Period'[Year] = 2024 ), "0.0%" ) & " · Q2+Q3 " & FORMAT ( CALCULATE ( [% OACA share of the year's passengers], 'P2_Period'[Quarter] = "Q2+Q3", 'P2_Period'[Year] = 2024 ), "0.0%" ) & " · Q4 " & FORMAT ( CALCULATE ( [% OACA share of the year's passengers], 'P2_Period'[Quarter] = "Q4", 'P2_Period'[Year] = 2024 ), "0.0%" ),
+        "% Printed figures with an error", FORMAT ( [% Printed figures with an error], "0.0%" ) & " (" & FORMAT ( [# Errors found], "0" ) & " of " & FORMAT ( [# Figures collected], "0" ) & ")",
+        "# Conflicting figures", FORMAT ( [# Conflicting figures], "0" ),
+        "% Rebuilt values (Part 2)", FORMAT ( [% Rebuilt values (Part 2)], "0%" ) & " (" & FORMAT ( CALCULATE ( COUNTROWS ( 'P2_RunningTotals' ), 'P2_RunningTotals'[IsRebuilt] = TRUE () ), "0" ) & " of " & FORMAT ( [# Running totals (Part 2)], "0" ) & ")",
+        "% Gap INS vs Eurostat", FORMAT ( COUNTROWS ( FILTER ( 'P1_Annual', NOT ISBLANK ( 'P1_Annual'[Eurostat_Passengers] ) && ABS ( 'P1_Annual'[Gap_vs_Eurostat] ) <= 0.02 ) ), "0" ) & " of " & FORMAT ( COUNTROWS ( FILTER ( 'P1_Annual', NOT ISBLANK ( 'P1_Annual'[Eurostat_Passengers] ) ) ), "0" ) & " years within ±2%"
+    )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+KPI value =
+IF ( SELECTEDVALUE ( 'KPI_Scorecard'[Family] ) = "KPI", [Scorecard value] )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+KRI value =
+IF ( SELECTEDVALUE ( 'KPI_Scorecard'[Family] ) = "KRI", [Scorecard value] )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+RI value =
+IF ( SELECTEDVALUE ( 'KPI_Scorecard'[Family] ) = "RI", [Scorecard value] )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+PI value =
+IF ( SELECTEDVALUE ( 'KPI_Scorecard'[Family] ) = "PI", [Scorecard value] )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+Traffic light =
+VAR k = SELECTEDVALUE ( 'KPI_Scorecard'[Indicator] )
+RETURN
+    SWITCH (
+        k,
+        "% Tunis-Carthage share of passengers 2024", [Status - % Tunis-Carthage share of passengers 2024],
+        "% Capacity used 2024", [Status - % Enfidha capacity used 2024],
+        "# Seasonality ratio 2024, OACA airports", [Status - # Seasonality ratio 2024, OACA airports],
+        "% Checks passed", [Status - % Checks passed],
+        "% Figures with a source link", [Status - % Figures with a source link],
+        "% Flights 2024 vs 2019", [Status - % Flights 2024 vs 2019],
+        "% Passengers 2024 vs 2019", [Status - % Passengers 2024 vs 2019],
+        "# Passengers 2024", [Status - # Passengers 2024],
+        "% OACA passenger growth 2022–2024, by quarter", [Status - % OACA passenger growth 2022–2024]
+    )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+Scorecard status =
+[Traffic light]
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+KPI status =
+IF ( SELECTEDVALUE ( 'KPI_Scorecard'[Family] ) = "KPI", [Traffic light] )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+KRI status =
+IF ( SELECTEDVALUE ( 'KPI_Scorecard'[Family] ) = "KRI", [Traffic light] )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+Color - KPI status background =
+SWITCH ( [Traffic light], "Green", "#E5F4E4", "Amber", "#FFF1D0", "Red", "#FBE3E6" )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+Color - KPI status text =
+SWITCH ( [Traffic light], "Green", "#1E6B23", "Amber", "#7A4F00", "Red", "#9C0006" )
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard   |   Format: 0
+# Green =
+COUNTROWS ( FILTER ( VALUES ( 'KPI_Scorecard'[Indicator] ), [Traffic light] = "Green" ) ) + 0
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard   |   Format: 0
+# Amber =
+COUNTROWS ( FILTER ( VALUES ( 'KPI_Scorecard'[Indicator] ), [Traffic light] = "Amber" ) ) + 0
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard   |   Format: 0
+# Red =
+COUNTROWS ( FILTER ( VALUES ( 'KPI_Scorecard'[Indicator] ), [Traffic light] = "Red" ) ) + 0
+
+-- Home table: KPI_Scorecard   |   Folder: 7. Scorecard
+Value now =
+[Scorecard value]
+

@@ -1,0 +1,17 @@
+﻿Tunisia Air Traffic Monitor - jeu de données propre (v4), une partie par fichier
+
+Part1_Annual_2015-2024.xlsx    Partie 1 : annuel, toute la Tunisie, années complètes (1er janvier - 31 décembre)
+Part2_Quarters_2022-2024.xlsx  Partie 2 : trimestres 2022-2024, aéroports OACA (T1 = janv.-mars, T2+T3 = avr.-sept., T4 = oct.-déc.)
+Press_Figures_Clean.xlsx       Les chiffres de presse nettoyés (feuille brute OACA_communiques : 266 -> 161), base des deux parties
+Data_Quality.xlsx              Qualité des données (méthode DQOps) : KPI qualité par dimension, table et source ; 116 contrôles
+                               (capteur + règle, seuils Warning / Error / Fatal) ; les 30 définitions de contrôles (DO.3) ;
+                               journal des problèmes (DQ_Issues) ; journal de chargement (DQ_LoadLog) ; corrections, étapes, conflits
+Documentation.xlsx             Documentation des 28 indicateurs (type KPI Compendium, formule, variables, unité, source,
+                               intervalles vert / orange / rouge, analyse, action) ; dictionnaire des données : comment chaque
+                               variable est mesurée (DO.2) ; éléments critiques (DO.1) ; exigences métier (DO.4) ; suivi (DO.5)
+CSV/                           les mêmes tables en CSV (séparateur ; , virgule décimale, UTF-8, dates AAAA-MM-JJ)
+
+Chaque valeur porte ses dates : PeriodStart (premier jour couvert) et PeriodEnd (dernier jour couvert).
+Dim_Airport et Dim_Source sont partagées : elles sont copiées dans chaque fichier qui les utilise.
+Frontières (P1_AirTravellers) : seuls les voyageurs par avion sont gardés ; terre + mer + air ne servent qu'au total AllModesTravellers.
+Les pourcentages sont des fractions (0,129 = +12,9 %).

@@ -1,0 +1,8 @@
+﻿Period,AirportCode,Indicator,KeptValue,KeptSource,OtherValue,OtherSource,Gap,Kind
+Full year 2024,OACA+TAV,Passengers,12538053,KAP24,12572022,DT24,0.002709,Different figure
+Jan–Aug 2024,OACA+TAV,Passengers,8436553,MAN24A,8458209,AMEN24A,0.002567,Different figure
+Full year 2024,DJE,Passengers,2203957,KAP24,2200000,REA24,-0.001795,Rounded figure
+Full year 2024,MIR,Passengers,1634374,DT24,1600000,LPTAV,-0.021032,Rounded figure
+Full year 2024,NBE,Passengers,1290699,DT24,1300000,LPTAV,0.007206,Rounded figure
+Full year 2024,TUN,Passengers,7249701,KAP24,7250000,REA24,0.000041,Rounded figure
+Jan–Sep 2024,OACA+TAV,Passengers,9798039,TUS24S,9800000,WEB24S,0.0002,Rounded figure

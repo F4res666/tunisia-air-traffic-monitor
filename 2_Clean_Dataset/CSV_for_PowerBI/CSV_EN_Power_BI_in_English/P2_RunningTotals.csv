@@ -1,0 +1,36 @@
+﻿Year,PeriodStart,PeriodEnd,Period,AirportCode,Indicator,Value,ValueType,IsRebuilt,PublishedChange,SourceID,Source_URL
+2022,2022-01-01,2022-03-31,Jan–Mar 2022,OACA,Flights,11982,Published,false,1.0027,AM22,https://africanmanager.com/transport-aerien-augmentation-de-1829-du-trafic-aerien-des-passagers-dans-les-aeroports-tunisiens/
+2022,2022-01-01,2022-09-30,Jan–Sep 2022,OACA,Flights,48705,Rebuilt from the % change printed a year later,true,,MAN23S,https://managers.tn/?p=58520
+2022,2022-01-01,2022-12-31,Jan–Dec 2022,OACA,Flights,65156,Rebuilt from the % change printed a year later,true,,DT23,https://www.destinationtunisie.info/aeroports-tunisie-statistiques-passagers-avions-2023/
+2023,2023-01-01,2023-03-31,Jan–Mar 2023,OACA,Flights,14647,Rebuilt from the % change printed a year later,true,,ECO24,https://www.leconomistemaghrebin.com/?p=555529
+2023,2023-01-01,2023-09-30,Jan–Sep 2023,OACA,Flights,57574,Published,false,0.1821,MAN23S,https://managers.tn/?p=58520
+2023,2023-01-01,2023-12-31,Jan–Dec 2023,OACA,Flights,75372,Published,false,0.1568,DT23,https://www.destinationtunisie.info/aeroports-tunisie-statistiques-passagers-avions-2023/
+2024,2024-01-01,2024-03-31,Jan–Mar 2024,OACA,Flights,15394,Published,false,0.051,ECO24,https://www.leconomistemaghrebin.com/?p=555529
+2024,2024-01-01,2024-09-30,Jan–Sep 2024,OACA,Flights,60732,Published,false,0.053,TUS24S,https://www.tuniscope.com/article/391709/actualites/tunisie/hausse-de-9-2-du-trafic-aerien-dans-les-aeroports-tunisiens-263310
+2024,2024-01-01,2024-12-31,Jan–Dec 2024,OACA,Flights,79155,Published,false,0.049,KAP24,https://kapitalis.com/tunisie/?p=15089094
+2022,2022-01-01,2022-09-30,Jan–Sep 2022,DJE,Passengers,1222849,Rebuilt from the % change printed a year later,true,,MAN23S,https://managers.tn/?p=58520
+2022,2022-01-01,2022-12-31,Jan–Dec 2022,DJE,Passengers,1529865,Rebuilt from the % change printed a year later,true,,DT23,https://www.destinationtunisie.info/aeroports-tunisie-statistiques-passagers-avions-2023/
+2023,2023-01-01,2023-03-31,Jan–Mar 2023,DJE,Passengers,222524,Rebuilt from the % change printed a year later,true,,AM24Q1,https://africanmanager.com/?p=493373
+2023,2023-01-01,2023-09-30,Jan–Sep 2023,DJE,Passengers,1593372,Published,false,0.303,MAN23S,https://managers.tn/?p=58520
+2023,2023-01-01,2023-12-31,Jan–Dec 2023,DJE,Passengers,1964347,Published,false,0.284,DT23,https://www.destinationtunisie.info/aeroports-tunisie-statistiques-passagers-avions-2023/
+2024,2024-01-01,2024-03-31,Jan–Mar 2024,DJE,Passengers,240548,Published,false,0.081,AM24Q1,https://africanmanager.com/?p=493373
+2024,2024-01-01,2024-09-30,Jan–Sep 2024,DJE,Passengers,1775142,Published,false,0.121,DT9M,https://www.destinationtunisie.info/trafic-aerien-en-tunisie-le-charter-enfidha-na-toujours-pas-retrouve-son-rythme/
+2024,2024-01-01,2024-12-31,Jan–Dec 2024,DJE,Passengers,2203957,Published,false,0.128,KAP24,https://kapitalis.com/tunisie/?p=15089094
+2022,2022-01-01,2022-03-31,Jan–Mar 2022,OACA,Passengers,1220619,Published,false,1.829,AM22,https://africanmanager.com/transport-aerien-augmentation-de-1829-du-trafic-aerien-des-passagers-dans-les-aeroports-tunisiens/
+2022,2022-01-01,2022-09-30,Jan–Sep 2022,OACA,Passengers,5433488,Rebuilt from the % change printed a year later,true,,MAN23S,https://managers.tn/?p=58520
+2022,2022-01-01,2022-12-31,Jan–Dec 2022,OACA,Passengers,7229729,Rebuilt from the % change printed a year later,true,,DT23,https://www.destinationtunisie.info/aeroports-tunisie-statistiques-passagers-avions-2023/
+2023,2023-01-01,2023-03-31,Jan–Mar 2023,OACA,Passengers,1659034,Rebuilt from the % change printed a year later,true,,ECO24,https://www.leconomistemaghrebin.com/?p=555529
+2023,2023-01-01,2023-09-30,Jan–Sep 2023,OACA,Passengers,6808160,Published,false,0.253,MAN23S,https://managers.tn/?p=58520
+2023,2023-01-01,2023-12-31,Jan–Dec 2023,OACA,Passengers,8813040,Published,false,0.219,DT23,https://www.destinationtunisie.info/aeroports-tunisie-statistiques-passagers-avions-2023/
+2024,2024-01-01,2024-03-31,Jan–Mar 2024,OACA,Passengers,1761894,Published,false,0.062,ECO24,https://www.leconomistemaghrebin.com/?p=555529
+2024,2024-01-01,2024-09-30,Jan–Sep 2024,OACA,Passengers,7432966,Published,false,0.092,TUS24S,https://www.tuniscope.com/article/391709/actualites/tunisie/hausse-de-9-2-du-trafic-aerien-dans-les-aeroports-tunisiens-263310
+2024,2024-01-01,2024-12-31,Jan–Dec 2024,OACA,Passengers,9646949,Published,false,0.094,KAP24,https://kapitalis.com/tunisie/?p=15089094
+2022,2022-01-01,2022-03-31,Jan–Mar 2022,TUN,Passengers,1030381,Published,false,1.83,AM22,https://africanmanager.com/transport-aerien-augmentation-de-1829-du-trafic-aerien-des-passagers-dans-les-aeroports-tunisiens/
+2022,2022-01-01,2022-09-30,Jan–Sep 2022,TUN,Passengers,4108536,Rebuilt from the % change printed a year later,true,,MAN23S,https://managers.tn/?p=58520
+2022,2022-01-01,2022-12-31,Jan–Dec 2022,TUN,Passengers,5555482,Rebuilt from the % change printed a year later,true,,DT23,https://www.destinationtunisie.info/aeroports-tunisie-statistiques-passagers-avions-2023/
+2023,2023-01-01,2023-03-31,Jan–Mar 2023,TUN,Passengers,1398033,Rebuilt from the % change printed a year later,true,,AM24Q1,https://africanmanager.com/?p=493373
+2023,2023-01-01,2023-09-30,Jan–Sep 2023,TUN,Passengers,5069934,Published,false,0.234,MAN23S,https://managers.tn/?p=58520
+2023,2023-01-01,2023-12-31,Jan–Dec 2023,TUN,Passengers,6649912,Published,false,0.197,DT23,https://www.destinationtunisie.info/aeroports-tunisie-statistiques-passagers-avions-2023/
+2024,2024-01-01,2024-03-31,Jan–Mar 2024,TUN,Passengers,1473527,Published,false,0.054,AM24Q1,https://africanmanager.com/?p=493373
+2024,2024-01-01,2024-09-30,Jan–Sep 2024,TUN,Passengers,5513475,Published,false,0.086,DT9M,https://www.destinationtunisie.info/trafic-aerien-en-tunisie-le-charter-enfidha-na-toujours-pas-retrouve-son-rythme/
+2024,2024-01-01,2024-12-31,Jan–Dec 2024,TUN,Passengers,7249701,Published,false,0.088,KAP24,https://kapitalis.com/tunisie/?p=15089094

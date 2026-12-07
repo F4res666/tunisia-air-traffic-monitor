@@ -1,0 +1,10 @@
+﻿Step;Figures;Explanation
+1. Collected from the web;266;Every figure copied from the press releases, exactly as printed
+2. No number printed;12;The article gave only a % change, so there is nothing to load
+3. Rejected as wrong;3;Impossible values, or contradicted by other relays of the same release
+4. Duplicates removed;90;Same figure printed by several sites: the most trusted site is kept
+5. Clean figures;161;One row per figure, translated and typed
+6. Used in Part 1 (annual) only;33;Full-year 2023 and 2024 figures per airport
+7. Used in Part 2 (quarters) only;15;Running totals to the end of March and of September
+8. Used in both parts;8;Full-year 2023 and 2024 totals: a year in Part 1, the end of the last quarter in Part 2
+9. Outside the study periods;105;Kept for reference, not shown in the dashboards

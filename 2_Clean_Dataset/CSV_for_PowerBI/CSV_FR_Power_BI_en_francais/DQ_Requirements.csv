@@ -1,0 +1,13 @@
+﻿Requirement ID;Business requirement;Related tables;Metrics to measure;Expected metric value;Checks
+BR-01;The yearly series 2015–2024 must be complete, to compare before, during and after COVID-19;P1_Annual;% missing flights and passengers;0%;COM-01, COM-02
+BR-02;National passenger totals must agree with an independent source;P1_Annual;% difference INS vs Eurostat;within ±2% (warning), ±10% (error);ACC-01
+BR-03;The 2024 total (OACA + TAV) must join the INS series without a break;P1_Annual;% difference on 2023;within ±1%;CON-03
+BR-04;Every Part 2 block must exist for OACA, Tunis-Carthage and Djerba;P2_Quarters, P2_Period;% missing blocks;0% (Djerba 2022 accepted);COM-03
+BR-05;Rebuilt running totals must be as good as published ones;P2_RunningTotals;% difference rebuilt vs published;within ±0.5%;ACC-02
+BR-06;The parts must add up to the totals (airports, blocks, modes);PressFigures_Clean, P1_AirportYear, P2_Quarters, P1_AirTravellers;% difference sum vs total;within ±0.5%;CON-01, CON-02, CON-04, CON-05
+BR-07;Every figure must be traceable to its web page;PressFigures_Clean, Dim_Source;"% figures with a link; invalid links";"100%; 0";COM-05, VAL-03
+BR-08;No figure may be counted twice;all fact tables, Dim_Airport, Dim_Source;duplicate rows;0;UNI-01 to UNI-07
+BR-09;Every code must exist in its dimension table, every period must be valid;all fact tables;rows with an unknown code or period;0;VAL-01, VAL-02, VAL-04, VAL-05, VAL-06
+BR-10;Values must be plausible;P1_Annual, P2_Quarters, P1_AirportYear;"passengers per flight; yearly change; capacity used";"80–180; −30% to +50%; ≤ 90%";REA-01 to REA-04
+BR-11;Each source must cover the study up to 2024;P1_Annual, PressFigures_Clean;years missing after the latest year;0;TIM-01
+BR-12;Overall data quality;DQ_Checks;% passed checks (data quality KPI);≥ 95%;all

@@ -1,0 +1,14 @@
+﻿AirportCode;ICAOCode;AirportName;City;Governorate;Operator;Level;AnnualCapacity_pax;Latitude;Longitude
+TUN;DTTA;Tunis-Carthage;Tunis;Tunis;OACA;Airport;;36,851;10,227
+DJE;DTTJ;Djerba-Zarzis;Djerba;Médenine;OACA;Airport;;33,875;10,776
+SFA;DTTX;Sfax-Thyna;Sfax;Sfax;OACA;Airport;;34,718;10,691
+TOE;DTTZ;Tozeur-Nefta;Tozeur;Tozeur;OACA;Airport;;33,94;8,111
+TBJ;DTKA;Tabarka-Aïn Draham;Tabarka;Jendouba;OACA;Airport;;36,978;8,877
+GAE;DTTG;Gabès-Matmata;Gabès;Gabès;OACA;Airport;;33,731;9,919
+GAF;DTTF;Gafsa-Ksar;Gafsa;Gafsa;OACA;Airport;;34,422;8,822
+NBE;DTNH;Enfidha-Hammamet;Enfidha;Sousse;TAV;Airport;7000000;36,076;10,439
+MIR;DTMB;Monastir Habib Bourguiba;Monastir;Monastir;TAV;Airport;4500000;35,758;10,755
+OACA;;All OACA airports;;;OACA;Group;;;
+OACA+TAV;;All airports (OACA + TAV);;;OACA+TAV;Group;;;
+TN-AIRSPACE;;Tunisian airspace;;;OACA;Airspace;;;
+TAV;;TAV airports (Enfidha + Monastir);;;TAV;Group;;;

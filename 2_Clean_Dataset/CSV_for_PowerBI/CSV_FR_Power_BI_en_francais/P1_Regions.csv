@@ -1,0 +1,55 @@
+﻿Year;PeriodStart;PeriodEnd;Period;Region;Flights;IsCalculated
+2015;2015-01-01;2015-12-31;Full year 2015;Africa;9788;false
+2015;2015-01-01;2015-12-31;Full year 2015;Asia;652;false
+2015;2015-01-01;2015-12-31;Full year 2015;Domestic;13796;false
+2015;2015-01-01;2015-12-31;Full year 2015;Europe;45986;true
+2015;2015-01-01;2015-12-31;Full year 2015;Middle East;3993;false
+2015;2015-01-01;2015-12-31;Full year 2015;Other;4;false
+2016;2016-01-01;2016-12-31;Full year 2016;Africa;13913;false
+2016;2016-01-01;2016-12-31;Full year 2016;Asia;5680;false
+2016;2016-01-01;2016-12-31;Full year 2016;Domestic;11243;false
+2016;2016-01-01;2016-12-31;Full year 2016;Europe;39552;true
+2016;2016-01-01;2016-12-31;Full year 2016;Middle East;3807;false
+2016;2016-01-01;2016-12-31;Full year 2016;Other;108;false
+2017;2017-01-01;2017-12-31;Full year 2017;Africa;15368;false
+2017;2017-01-01;2017-12-31;Full year 2017;Asia;4393;false
+2017;2017-01-01;2017-12-31;Full year 2017;Domestic;11228;false
+2017;2017-01-01;2017-12-31;Full year 2017;Europe;44691;true
+2017;2017-01-01;2017-12-31;Full year 2017;Middle East;4462;false
+2017;2017-01-01;2017-12-31;Full year 2017;Other;183;false
+2018;2018-01-01;2018-12-31;Full year 2018;Africa;15994;false
+2018;2018-01-01;2018-12-31;Full year 2018;Asia;5062;false
+2018;2018-01-01;2018-12-31;Full year 2018;Domestic;10016;false
+2018;2018-01-01;2018-12-31;Full year 2018;Europe;54101;true
+2018;2018-01-01;2018-12-31;Full year 2018;Middle East;4631;false
+2018;2018-01-01;2018-12-31;Full year 2018;Other;245;false
+2019;2019-01-01;2019-12-31;Full year 2019;Africa;16732;false
+2019;2019-01-01;2019-12-31;Full year 2019;Asia;5032;false
+2019;2019-01-01;2019-12-31;Full year 2019;Domestic;9200;false
+2019;2019-01-01;2019-12-31;Full year 2019;Europe;57037;true
+2019;2019-01-01;2019-12-31;Full year 2019;Middle East;4576;false
+2019;2019-01-01;2019-12-31;Full year 2019;Other;260;false
+2020;2020-01-01;2020-12-31;Full year 2020;Africa;4524;false
+2020;2020-01-01;2020-12-31;Full year 2020;Asia;84;false
+2020;2020-01-01;2020-12-31;Full year 2020;Domestic;6100;false
+2020;2020-01-01;2020-12-31;Full year 2020;Europe;21029;true
+2020;2020-01-01;2020-12-31;Full year 2020;Middle East;1578;false
+2020;2020-01-01;2020-12-31;Full year 2020;Other;137;false
+2021;2021-01-01;2021-12-31;Full year 2021;Africa;5940;false
+2021;2021-01-01;2021-12-31;Full year 2021;Asia;572;false
+2021;2021-01-01;2021-12-31;Full year 2021;Domestic;7909;false
+2021;2021-01-01;2021-12-31;Full year 2021;Europe;26860;true
+2021;2021-01-01;2021-12-31;Full year 2021;Middle East;1669;false
+2021;2021-01-01;2021-12-31;Full year 2021;Other;118;false
+2022;2022-01-01;2022-12-31;Full year 2022;Africa;13635;false
+2022;2022-01-01;2022-12-31;Full year 2022;Asia;95;false
+2022;2022-01-01;2022-12-31;Full year 2022;Domestic;9667;false
+2022;2022-01-01;2022-12-31;Full year 2022;Europe;49065;true
+2022;2022-01-01;2022-12-31;Full year 2022;Middle East;2989;false
+2022;2022-01-01;2022-12-31;Full year 2022;Other;199;false
+2023;2023-01-01;2023-12-31;Full year 2023;Africa;16394;false
+2023;2023-01-01;2023-12-31;Full year 2023;Asia;226;false
+2023;2023-01-01;2023-12-31;Full year 2023;Domestic;8426;false
+2023;2023-01-01;2023-12-31;Full year 2023;Europe;62240;true
+2023;2023-01-01;2023-12-31;Full year 2023;Middle East;3669;false
+2023;2023-01-01;2023-12-31;Full year 2023;Other;273;false

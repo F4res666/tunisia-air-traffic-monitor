@@ -1,0 +1,53 @@
+Tunisia Air Traffic Monitor - Power BI dashboard (v6)
+=====================================================
+
+Part 1 - Annual, all Tunisia, 2015-2024 (before, during and after COVID-19)
+Part 2 - Quarters 2022-2024, OACA airports (Jan-Mar, Apr-Sep, Oct-Dec)
+
+10 pages, linked by the navigation bar at the top of every page:
+  Overview       the 5 KPIs and the 4 KRIs in green / amber / red, 2 charts
+  Scorecard      the 28 indicators: KPI and KRI with intervals and status, RI, PI
+  KPI analysis   for each indicator: type (KPI Compendium), value, status, intervals, analysis, action
+  Part 1         flights and passengers vs 2019, passengers per year, airports, world regions
+  Part 2         passengers per day, growth 2024 vs 2022, share of the year, seasonality, airports
+  DQ checks      data quality KPI by dimension, table and source; every check with its reading and thresholds
+  DQ rules       business requirements (DO.4) and the 30 checks with their thresholds (DO.3)
+  Issue log      the 17 issues (root cause, resolution, status), the load log, the cleaning steps
+  Dictionary     every column of the clean tables: description, unit, how it is measured, CDE, checks (DO.2)
+  Sources        the 35 web pages, the definitions, strategic monitoring
+
+OUVRIR LE PROJET (Power BI Desktop en français)
+1. Power BI Desktop fonctionne seulement sous Windows (sur Mac : dans une machine virtuelle Windows).
+2. Extrayez tout le zip. Power BI lit le fichier brut 1_Raw_Data\Tunisia_Air_Traffic_RAW_Data.xlsx
+   (Obtenir les données > Excel). Son dossier est dans le paramètre RawDataFolder, réglé sur
+   C:\Users\Fares\Downloads\Tunisia_Air_Traffic_Monitor_Project\Tunisia_Air_Traffic_Monitor_Project\1_Raw_Data\
+   Si vous avez extrait ailleurs : Accueil > Transformer les données > Modifier les paramètres >
+   RawDataFolder = le chemin du dossier 1_Raw_Data (avec un \ à la fin), puis Fermer et appliquer.
+3. Double-cliquez sur "Tunisia Air Traffic Monitor.pbip".
+4. La première fois les pages sont vides : cliquez sur "Actualiser maintenant" (Accueil > Actualiser),
+   attendez environ une minute.
+5. Enregistrez (Ctrl+S). Pour un seul fichier à rendre : Fichier > Enregistrer sous > Fichier Power BI (.pbix).
+6. Pour passer d'une page à l'autre : boutons en haut de chaque page (Ctrl + clic dans Power BI Desktop).
+
+OPEN THE PROJECT (English)
+Extract the zip; if it is not in the folder above, set the parameter RawDataFolder (Home > Transform data >
+Edit parameters) to the 1_Raw_Data folder, ending with \. Double-click the .pbip, click "Refresh now",
+wait about a minute, save (Ctrl+S); File > Save as > .pbix for a single file.
+
+VOIR LE NETTOYAGE : Accueil > Transformer les données. Groupes de requêtes :
+  0. Functions          - formats de nombres ("7 249 701", "8.436.553", "1,3 million", "8.7%") -> nombres
+  1. Raw data           - RawDataFolder + les 5 feuilles du fichier brut (Obtenir les données > Excel), tout en texte
+  2. Reference tables   - orthographes, périodes, sources, corrections ; liste des contrôles et seuils (Ref_CheckDefinitions),
+                          journal des problèmes (Ref_IssueLog), exigences (Ref_BusinessRequirements), dictionnaire
+  3. Cleaning           - corriger, traduire, supprimer les doublons, reconstruire ; contrôles qualité (Clean_QualityChecks),
+                          journal de chargement (Clean_LoadLog)
+  4. Loaded tables      - les tables propres utilisées par le rapport
+Afficher > Qualité de la colonne / Distribution des colonnes / Profil de la colonne ; Afficher > Dépendances des requêtes.
+
+QUALITÉ DES DONNÉES (méthode DQOps du cours)
+  Chaque contrôle = un capteur (sensor : la valeur mesurée) + une règle (seuils Warning / Error / Fatal).
+  7 dimensions : exactitude (accuracy), complétude, cohérence, vraisemblance (reasonableness), actualité (timeliness),
+  unicité, validité. KPI qualité = (Passed + Warning) / tous les contrôles, par dimension, par table et par source.
+
+LES KPI : dans le volet Données, les mesures sont rangées dans des dossiers :
+  1 KRI, 2 RI, 3 PI, 4 KPI (sous-dossier Status : Green / Amber / Red), 5 Data quality, 6 Formatting, 7 Scorecard.
